@@ -208,7 +208,15 @@ function PostForm({ code, onClose, onSent }: { code: string; onClose: () => void
     if (!file) return
     setError('')
     setBusy(true)
-    try { setPhoto(await shrinkPhoto(file)) } catch { setError('Não consegui abrir essa foto. Tente outra.') }
+    try {
+      setPhoto(await shrinkPhoto(file))
+    } catch (e) {
+      const why = e instanceof Error ? e.message : ''
+      const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name)
+      setError(heic
+        ? 'Essa foto está em HEIC e este navegador não abre. Tire um print da foto ou escolha outra (JPG/PNG).'
+        : `Não consegui abrir essa foto${why ? ` (${why})` : ''}. Tente outra.`)
+    }
     setBusy(false)
   }
 
@@ -239,7 +247,7 @@ function PostForm({ code, onClose, onSent }: { code: string; onClose: () => void
         </label>
         <label className="mural-photo-pick">
           {photo ? <img src={photo} alt="Foto escolhida" /> : <span>📸 Adicionar foto com a Ana Julia</span>}
-          <input type="file" accept="image/*" onChange={(e) => void pick(e.target.files?.[0])} hidden />
+          <input type="file" accept="image/*" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} hidden />
         </label>
         {photo && <button type="button" className="btn btn--link" onClick={() => setPhoto(null)}>Tirar a foto</button>}
         {error && <p className="mural-error" role="alert">{error}</p>}
