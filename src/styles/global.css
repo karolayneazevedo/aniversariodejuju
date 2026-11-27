@@ -361,3 +361,6 @@ a.btn { display: inline-block; text-decoration: none; color: inherit; text-align
 .mural-input:focus { outline: none; border-color: #5FF5C8; box-shadow: 0 0 12px #5FF5C866; }
 textarea.mural-input { resize: vertical; }
 .mural-error { color: #ffb3c7; font-weight: 600; }
+/* Letreiro ilustrado na abertura do jogo (src/assets/titles/<id>.webp) */
+.intro__banner { margin: -8px auto 0; line-height: 0; }
+.intro__banner img { width: min(100%, 460px); height: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .45)); }

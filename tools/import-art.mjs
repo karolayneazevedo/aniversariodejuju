@@ -12,6 +12,8 @@
  *   creature    → src/assets/creatures/<nome>.webp    cabe em 768×768
  *   icon        → src/assets/icons/<id-do-jogo>.webp  ícone redondo do portal: acha o anel neon da imagem,
  *                 recorta em círculo (fundo transparente) e reduz para 320×320.
+ *   title       → src/assets/titles/<id-do-jogo>.webp letreiro do jogo (fundo branco/xadrez removido,
+ *                 largura até 1000 px); aparece no lugar do ícone + nome na abertura do jogo.
  *   chibi       → src/assets/cards/<nome>.webp        carta 600×800: tira o fundo branco ou xadrez (ou usa a
  *                 transparência do PNG, se já vier recortado) e põe a
  *                 figura de corpo inteiro sobre o degradê roxo das cartas (ver tools/chibi-card.mjs).
@@ -29,7 +31,7 @@ import sharp from 'sharp'
 import { readdir, stat, mkdir } from 'node:fs/promises'
 import { basename, extname, join, resolve } from 'node:path'
 
-import { chibiCard } from './chibi-card.mjs'
+import { chibiCard, cutFigure } from './chibi-card.mjs'
 
 /** Ícone redondo: mede o anel claro pela linha e coluna do meio, recorta em círculo e aplica máscara suave. */
 async function roundIcon(file, out) {
@@ -78,9 +80,10 @@ const SPEC = {
   creature: { dir: 'src/assets/creatures', apply: (s) => s.resize(768, 768, { fit: 'inside', withoutEnlargement: true }) },
   chibi: { dir: 'src/assets/cards' },
   icon: { dir: 'src/assets/icons' },
+  title: { dir: 'src/assets/titles' },
 }
 if (!input || !SPEC[type]) {
-  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi|icon> [nome] [--buracos] [--adesivo] [--xadrez]')
+  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi|icon|title> [nome] [--buracos] [--adesivo] [--xadrez]')
   process.exit(1)
 }
 // Cartas numeradas (01.png … 20.png) do pedido ao GPT → ids usados pelo jogo
@@ -103,6 +106,12 @@ const files = (await stat(src)).isDirectory()
 await mkdir(SPEC[type].dir, { recursive: true })
 for (const file of files) {
   const out = join(SPEC[type].dir, `${files.length === 1 && name ? name : slug(file)}.webp`)
+  if (type === 'title') {
+    const { figure, fundo } = await cutFigure(file, { holes, checker })
+    await sharp(figure).resize({ width: 1000, withoutEnlargement: true }).webp({ quality: 85 }).toFile(out)
+    console.log(`✓ ${basename(file)} → ${out} (fundo ${fundo})`)
+    continue
+  }
   if (type === 'icon') {
     const info = await roundIcon(file, out)
     console.log(`✓ ${basename(file)} → ${out} (anel com raio ${info.radius}px)`)
