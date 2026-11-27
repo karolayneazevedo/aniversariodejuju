@@ -1,3 +1,4 @@
+import { creatureArt } from '../../art/assets'
 import { useId, type ReactElement } from 'react'
 
 // Arte provisória (vetorial, original) das criaturas da Arena Mágica.
@@ -171,6 +172,9 @@ function art(id: CreatureArtId, g: (n: string) => string): ReactElement {
 export default function CreatureArt({ id, size = 120, title }: { id: CreatureArtId; size?: number; title?: string }) {
   const uid = useId().replace(/:/g, '')
   const g = (n: string) => `${n}-${uid}`
+  // arte final (src/assets/creatures/<id>.webp) quando existir; senão, o desenho vetorial
+  const photo = creatureArt(id)
+  if (photo) return <img className="arena-creature-art" src={photo} width={size} height={size} alt={title ?? id} draggable={false} style={{ objectFit: 'contain' }} />
   return (
     <svg className="arena-creature-art" viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={title ?? id}>
       {art(id, g)}

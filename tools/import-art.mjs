@@ -9,7 +9,8 @@
  *   character   → src/assets/characters/<nome>.webp   altura máx. 1200, mantém transparência
  *   background  → src/assets/backgrounds/<nome>.webp  largura máx. 1920
  *   element     → src/assets/elements/<nome>.webp     cabe em 512×512
- *   creature    → src/assets/creatures/<nome>.webp    cabe em 768×768
+ *   creature    → src/assets/creatures/<nome>.webp    criatura da Arena: tira o fundo e cabe em 768×768
+ *                 (nomes: sombrinha, estatico, desafinado, ecoador, golem, rei)
  *   icon        → src/assets/icons/<id-do-jogo>.webp  ícone redondo do portal: acha o anel neon da imagem,
  *                 recorta em círculo (fundo transparente) e reduz para 320×320.
  *   title       → src/assets/titles/<id-do-jogo>.webp letreiro do jogo (fundo branco/xadrez removido,
@@ -106,6 +107,13 @@ const files = (await stat(src)).isDirectory()
 await mkdir(SPEC[type].dir, { recursive: true })
 for (const file of files) {
   const out = join(SPEC[type].dir, `${files.length === 1 && name ? name : slug(file)}.webp`)
+  if (type === 'creature') {
+    // criatura: tira fundo branco/xadrez (ou usa a transparência) e cabe em 768×768
+    const { figure, fundo } = await cutFigure(file, { holes, checker })
+    await sharp(figure).resize(768, 768, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toFile(out)
+    console.log(`✓ ${basename(file)} → ${out} (fundo ${fundo})`)
+    continue
+  }
   if (type === 'title') {
     const { figure, fundo } = await cutFigure(file, { holes, checker })
     await sharp(figure).resize({ width: 1000, withoutEnlargement: true }).webp({ quality: 85 }).toFile(out)

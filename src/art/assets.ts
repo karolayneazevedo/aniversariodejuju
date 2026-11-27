@@ -13,6 +13,7 @@ const backgrounds = pick(import.meta.glob('../assets/backgrounds/*.{webp,png,jpg
 
 const icons = pick(import.meta.glob('../assets/icons/*.{webp,png,jpg}', { eager: true, query: '?url', import: 'default' }))
 const titles = pick(import.meta.glob('../assets/titles/*.{webp,png,jpg}', { eager: true, query: '?url', import: 'default' }))
+const creatures = pick(import.meta.glob('../assets/creatures/*.{webp,png,jpg}', { eager: true, query: '?url', import: 'default' }))
 
 export const cardArt = (id: string): string | undefined => cards[id]
 export const characterArt = (id: string): string | undefined => characters[id]
@@ -21,3 +22,5 @@ export const backgroundArt = (id: string): string | undefined => backgrounds[id]
 export const iconArt = (gameId: string): string | undefined => icons[gameId]
 /** Letreiro ilustrado do jogo (src/assets/titles/<id-do-jogo>.webp), usado na abertura no lugar de ícone + nome. */
 export const titleArt = (gameId: string): string | undefined => titles[gameId]
+/** Criatura da Arena (src/assets/creatures/<id>.webp: sombrinha, estatico, desafinado, ecoador, golem, rei). */
+export const creatureArt = (id: string): string | undefined => creatures[id]
