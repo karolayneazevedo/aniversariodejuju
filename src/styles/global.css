@@ -312,3 +312,17 @@ a.btn { display: inline-block; text-decoration: none; color: inherit; text-align
 /* escurece um pouco para os painéis e as cartas continuarem legíveis */
 .scenery--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(10 3 34 / .35), rgb(10 3 34 / .55)); }
 .scenery__photo--soft { filter: blur(3px) saturate(1.15); transform: scale(1.04); }
+
+/* Capa ilustrada da tela inicial */
+.cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 8px; }
+.cover__poster { position: relative; width: min(100%, calc((100dvh - 40px) * 1672 / 941)); aspect-ratio: 1672 / 941;
+  border-radius: 18px; overflow: hidden; box-shadow: 0 0 40px rgb(155 92 255 / .45); }
+.cover__img { width: 100%; height: 100%; display: block; }
+.cover__hotspot { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 999px; cursor: pointer;
+  transition: box-shadow .15s, transform .15s; }
+.cover__hotspot:hover, .cover__hotspot:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 24px #F45BB5; outline: none; }
+.cover__hotspot:active { transform: scale(.96); }
+.cover__actions { display: none; flex-direction: column; align-items: center; gap: 10px; }
+.cover__options { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 12px; }
+/* celular em pé: a imagem fica estreita, então mostra também os botões de verdade */
+@media (orientation: portrait) { .cover__actions { display: flex; } }
