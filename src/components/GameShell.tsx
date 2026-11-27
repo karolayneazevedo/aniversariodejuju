@@ -1,3 +1,4 @@
+import { iconArt } from '../art/assets'
 import { useEffect, useState, type ComponentType } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { GameMeta, GameProps, GameResult } from '../types'
@@ -56,7 +57,11 @@ export default function GameShell({ meta, Game }: { meta: GameMeta; Game: Compon
 
       {phase === 'intro' && (
         <div className="panel intro">
-          <div className="intro__icon" aria-hidden="true">{meta.icon}</div>
+          {iconArt(meta.id) ? (
+            <img className="intro__img" src={iconArt(meta.id)} alt="" draggable={false} />
+          ) : (
+            <div className="intro__icon" aria-hidden="true">{meta.icon}</div>
+          )}
           <h1 className="intro__title">{meta.name}</h1>
           <p className="intro__subtitle">{meta.subtitle}</p>
           <ol className="intro__steps">

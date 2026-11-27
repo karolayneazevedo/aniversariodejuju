@@ -10,6 +10,8 @@
  *   background  → src/assets/backgrounds/<nome>.webp  largura máx. 1920
  *   element     → src/assets/elements/<nome>.webp     cabe em 512×512
  *   creature    → src/assets/creatures/<nome>.webp    cabe em 768×768
+ *   icon        → src/assets/icons/<id-do-jogo>.webp  ícone redondo do portal: acha o anel neon da imagem,
+ *                 recorta em círculo (fundo transparente) e reduz para 320×320.
  *   chibi       → src/assets/cards/<nome>.webp        carta 600×800: tira o fundo branco ou xadrez (ou usa a
  *                 transparência do PNG, se já vier recortado) e põe a
  *                 figura de corpo inteiro sobre o degradê roxo das cartas (ver tools/chibi-card.mjs).
@@ -29,6 +31,40 @@ import { basename, extname, join, resolve } from 'node:path'
 
 import { chibiCard } from './chibi-card.mjs'
 
+/** Ícone redondo: mede o anel claro pela linha e coluna do meio, recorta em círculo e aplica máscara suave. */
+async function roundIcon(file, out) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const W = info.width
+  const H = info.height
+  const bright = (x, y) => { const i = (y * W + x) * 3; return data[i] + data[i + 1] + data[i + 2] > 600 }
+  const cy = Math.round(H / 2)
+  const cx = Math.round(W / 2)
+  let l = 0, r = W - 1, t = 0, b = H - 1
+  while (l < W - 1 && !bright(l, cy)) l++
+  while (r > 0 && !bright(r, cy)) r--
+  while (t < H - 1 && !bright(cx, t)) t++
+  while (b > 0 && !bright(cx, b)) b--
+  const ccx = (l + r) / 2
+  const ccy = (t + b) / 2
+  const radius = Math.round(Math.max(r - l, b - t) / 2 + Math.min(W, H) * 0.02) // + um pouco do brilho do anel
+  const side = radius * 2
+  const left = Math.round(ccx - radius)
+  const top = Math.round(ccy - radius)
+  const pad = { top: Math.max(0, -top), left: Math.max(0, -left), bottom: Math.max(0, top + side - H), right: Math.max(0, left + side - W), background: '#000' }
+  const square = await sharp(file).removeAlpha().extend(pad).extract({ left: left + pad.left, top: top + pad.top, width: side, height: side }).png().toBuffer()
+  // máscara circular com borda suave (últimos 6% do raio)
+  const rgba = await sharp(square).ensureAlpha().raw().toBuffer()
+  for (let y = 0; y < side; y++) {
+    for (let x = 0; x < side; x++) {
+      const d = Math.hypot(x + 0.5 - radius, y + 0.5 - radius) / radius
+      const a = d <= 0.94 ? 1 : d >= 1 ? 0 : (1 - d) / 0.06
+      rgba[(y * side + x) * 4 + 3] = Math.round(255 * a)
+    }
+  }
+  await sharp(rgba, { raw: { width: side, height: side, channels: 4 } }).resize(320, 320).webp({ quality: 85 }).toFile(out)
+  return { radius }
+}
+
 const args = process.argv.slice(2)
 const holes = args.includes('--buracos')
 const sticker = args.includes('--adesivo')
@@ -41,9 +77,10 @@ const SPEC = {
   element: { dir: 'src/assets/elements', apply: (s) => s.resize(512, 512, { fit: 'inside', withoutEnlargement: true }) },
   creature: { dir: 'src/assets/creatures', apply: (s) => s.resize(768, 768, { fit: 'inside', withoutEnlargement: true }) },
   chibi: { dir: 'src/assets/cards' },
+  icon: { dir: 'src/assets/icons' },
 }
 if (!input || !SPEC[type]) {
-  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi> [nome] [--buracos] [--adesivo] [--xadrez]')
+  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi|icon> [nome] [--buracos] [--adesivo] [--xadrez]')
   process.exit(1)
 }
 // Cartas numeradas (01.png … 20.png) do pedido ao GPT → ids usados pelo jogo
@@ -66,6 +103,11 @@ const files = (await stat(src)).isDirectory()
 await mkdir(SPEC[type].dir, { recursive: true })
 for (const file of files) {
   const out = join(SPEC[type].dir, `${files.length === 1 && name ? name : slug(file)}.webp`)
+  if (type === 'icon') {
+    const info = await roundIcon(file, out)
+    console.log(`✓ ${basename(file)} → ${out} (anel com raio ${info.radius}px)`)
+    continue
+  }
   if (type === 'chibi') {
     // personagens também ganham o recorte transparente em src/assets/characters (usado nos outros jogos)
     const id = basename(out, '.webp')

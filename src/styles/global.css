@@ -326,3 +326,9 @@ a.btn { display: inline-block; text-decoration: none; color: inherit; text-align
 .cover__options { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 12px; }
 /* celular em pé: a imagem fica estreita, então mostra também os botões de verdade */
 @media (orientation: portrait) { .cover__actions { display: flex; } }
+
+/* Ícones ilustrados dos portais (src/assets/icons/<id>.webp): o anel já vem desenhado */
+.portal__ring--art { background: none; border: 0; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 70%, transparent); overflow: hidden; }
+.portal__img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.intro__img { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; display: block;
+  filter: drop-shadow(0 0 16px var(--game, #F45BB5)); }

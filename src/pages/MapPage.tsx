@@ -1,3 +1,4 @@
+import { iconArt } from '../art/assets'
 import { useNavigate } from 'react-router-dom'
 import TopBar from '../components/TopBar'
 import StarRating from '../components/StarRating'
@@ -25,7 +26,11 @@ export default function MapPage() {
               style={{ ['--c' as string]: g.color, animationDelay: `${i * 0.25}s` }}
               onClick={() => { play('tap'); navigate(`/jogos/${g.slug}`) }}
             >
-              <span className="portal__ring"><span className="portal__icon" aria-hidden="true">{g.icon}</span></span>
+              {iconArt(g.id) ? (
+                <span className="portal__ring portal__ring--art"><img className="portal__img" src={iconArt(g.id)} alt="" draggable={false} /></span>
+              ) : (
+                <span className="portal__ring"><span className="portal__icon" aria-hidden="true">{g.icon}</span></span>
+              )}
               <span className="portal__name">{g.name}</span>
               <span className="portal__desc">{g.description}</span>
               <span className="portal__status">
