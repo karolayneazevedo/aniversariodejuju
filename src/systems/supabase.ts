@@ -7,8 +7,8 @@
  *
  * Vazias = modo demonstração: mural e ranking guardam tudo só neste aparelho.
  */
-export const SUPABASE_URL = ''
-export const SUPABASE_ANON_KEY = ''
+export const SUPABASE_URL = 'https://tftvblakprwpeswvxiio.supabase.co'
+export const SUPABASE_ANON_KEY = 'sb_publishable_ErAGYz7YD1hyBHxu8pZ3Hg_byXAGV7w'
 
 export const isDemo = !SUPABASE_URL || !SUPABASE_ANON_KEY
 
@@ -19,7 +19,10 @@ export class RpcError extends Error {
 export async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    // chave nova (sb_publishable_…) vai só no apikey; chave antiga (JWT anon) também no Authorization
+    headers: SUPABASE_ANON_KEY.startsWith('sb_')
+      ? { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }
+      : { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
   if (!res.ok) {
