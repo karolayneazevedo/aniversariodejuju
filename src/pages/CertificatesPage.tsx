@@ -4,7 +4,7 @@ const CERTIFICATES = [
   { id: 'estrela-ascensao', name: 'Estrela em Ascensão', icon: '🌟', how: 'Complete sua primeira missão.' },
   { id: 'superstar', name: 'Superstar K-pop', icon: '🎤', how: 'Ganhe 3 estrelas no Dance Challenge.' },
   { id: 'mestre-universo', name: 'Mestre do Universo', icon: '🌌', how: 'Recupere as sete notas.' },
-  { id: 'criador-idols', name: 'Criador de Idols', icon: '👗', how: 'Crie um idol no Idol Creator.' },
+  { id: 'amigo-festa', name: 'Amigo da Festa', icon: '💌', how: 'Deixe um recado no Mural da Festa.' },
   { id: 'grande-explorador', name: 'Grande Explorador', icon: '🧭', how: 'Jogue os sete jogos.' },
 ]
 

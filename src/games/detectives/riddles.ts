@@ -270,8 +270,8 @@ export const RIDDLES: Riddle[] = [
     ['Sou uma nota mágica.', 'Sou dourada.', 'Ajudo a aprender coisas novas.'],
     'A Nota da Sabedoria é dourada e ajuda a aprender.'),
   R('u-n-criatividade', 'universo', 3, 'n-criatividade', ['n-criatividade', 'n-concentracao', 'n-memoria'],
-    ['Sou uma nota mágica.', 'Ajudo a inventar coisas novas.', 'Você me ganha criando um idol.'],
-    'A Nota da Criatividade vem do Idol Creator.'),
+    ['Sou uma nota mágica.', 'Ajudo a inventar coisas novas.', 'Você me ganha deixando um recado no mural.'],
+    'A Nota da Criatividade vem do Mural da Festa.'),
 
   // ───────── Lógica (eliminação) ─────────
   R('l-baby', 'logica', 3, 'baby', ['abby', 'romance', 'baby'],

@@ -15,7 +15,7 @@ const COVER = backgroundArt('capa')
 const HOTSPOTS = [
   { id: 'jogar', label: 'Jogar', left: 75.2, top: 34.3, width: 23.2, height: 11.2 },
   { id: 'minijogos', label: 'Minijogos', left: 79.1, top: 48.1, width: 19.0, height: 7.3 },
-  { id: 'ranking', label: 'Conquistas', left: 79.7, top: 58.2, width: 18.4, height: 6.9 },
+  { id: 'ranking', label: 'Ranking', left: 79.7, top: 58.2, width: 18.4, height: 6.9 },
   { id: 'opcoes', label: 'Opções', left: 80.7, top: 67.3, width: 17.4, height: 7.1 },
 ] as const
 
@@ -55,7 +55,7 @@ export default function HomePage() {
 
   if (COVER) {
     const onHotspot = (id: (typeof HOTSPOTS)[number]['id']) => {
-      if (id === 'opcoes') { play('tap'); setOptions(true) } else go(id === 'ranking' ? '/conquistas' : '/mapa')
+      if (id === 'opcoes') { play('tap'); setOptions(true) } else go(id === 'ranking' ? '/ranking' : '/mapa')
     }
     return (
       <section className="screen cover">
@@ -75,7 +75,7 @@ export default function HomePage() {
         <div className="cover__actions">
           <button className="btn btn--play" onClick={() => go('/mapa')}>▶ JOGAR</button>
           <div className="home__row">
-            <button className="btn btn--ghost" onClick={() => go('/conquistas')}>🏆 Conquistas</button>
+            <button className="btn btn--ghost" onClick={() => go('/ranking')}>🏆 Ranking</button>
             <button className="btn btn--ghost" onClick={() => { play('tap'); setOptions(true) }}>⚙️ Opções</button>
           </div>
         </div>
@@ -87,6 +87,7 @@ export default function HomePage() {
               <h2>⚙️ Opções</h2>
               <div className="cover__options">
                 <SoundToggle />
+                <button className="btn btn--ghost" onClick={() => go('/conquistas')}>🎖️ Conquistas</button>
                 <button className="btn btn--ghost" onClick={() => go('/personagens')}>✨ Personagens</button>
                 <button className="btn btn--ghost" onClick={() => go('/certificados')}>📜 Certificados</button>
                 <button className="btn btn--ghost" onClick={() => { setOptions(false); setStoryStep(0) }}>📖 Ver a história</button>

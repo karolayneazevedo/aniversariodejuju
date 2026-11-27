@@ -8,6 +8,7 @@ import { noteById } from '../data/notes'
 import { ACHIEVEMENTS } from '../systems/achievements/achievements'
 import { play } from '../systems/audio/audio'
 import TopBar from './TopBar'
+import { submitScore } from '../systems/ranking/ranking'
 import Modal from './Modal'
 import StarRating from './StarRating'
 
@@ -40,6 +41,8 @@ export default function GameShell({ meta, Game }: { meta: GameMeta; Game: Compon
 
   const finish = (r: GameResult) => {
     const rw = finishGame(meta.id, r)
+    // manda o melhor placar deste jogo para o Ranking da festa (se o jogador tiver nome)
+    void submitScore(meta.id, useProgress.getState().save.games[meta.id]?.bestScore ?? r.score)
     setResult(r)
     setRewards(rw)
     setPhase('result')
@@ -83,7 +86,7 @@ export default function GameShell({ meta, Game }: { meta: GameMeta; Game: Compon
               ))}
             </div>
           )}
-          <button className="btn btn--play" onClick={start}>▶ JOGAR</button>
+          <button className="btn btn--play" onClick={start}>{meta.id === 'mural' ? '💌 ABRIR O MURAL' : '▶ JOGAR'}</button>
           <p className="intro__reward">
             Recompensa: <span style={{ color: noteById(meta.note).color }}>{noteById(meta.note).symbol} {noteById(meta.note).name}</span>
             {progress && progress.bestStars > 0 && <> · Melhor: <StarRating stars={progress.bestStars} size="sm" /></>}

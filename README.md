@@ -35,6 +35,17 @@ O workflow `.github/workflows/pages.yml` testa, gera o build e publica a cada pu
 Uma vez só: no repositório, **Settings → Pages → Source: GitHub Actions**. O site fica em
 `https://<usuario>.github.io/<repo>/` (o build usa `BASE_PATH=/<repo>/` e copia o `index.html` para `404.html`).
 
+## Mural da Festa e Ranking (Supabase)
+
+Os recados, as fotos dos convidados e o ranking ficam num projeto gratuito do Supabase.
+Sem configurar, os dois funcionam em **modo demonstração** (só no aparelho; senha do mural: `kpop`).
+
+1. Crie o projeto em https://supabase.com (pode entrar com o GitHub).
+2. **SQL Editor → New query**: cole `docs/supabase.sql`, troque `TROQUE-A-SENHA` pela senha da festa e clique em **Run**.
+3. **Project Settings → API**: copie a *Project URL* e a chave **anon public** para `src/systems/supabase.ts`.
+   Nunca use a chave `service_role` no site.
+4. Faça commit e push: o GitHub Pages publica sozinho.
+
 ## Estrutura
 
 ```text

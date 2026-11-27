@@ -12,7 +12,7 @@ const REGISTRY: Partial<Record<GameId, LazyExoticComponent<ComponentType<GamePro
   memory: lazy(() => import('../games/memory/MemoryGame')),
   'star-sequences': lazy(() => import('../games/star-sequences/StarSequencesGame')),
   detectives: lazy(() => import('../games/detectives/DetectivesGame')),
-  'idol-creator': lazy(() => import('../games/idol-creator/IdolCreatorGame')),
+  mural: lazy(() => import('../games/mural/MuralGame')),
   'dance-challenge': lazy(() => import('../games/dance-challenge/DanceChallengeGame')),
 }
 

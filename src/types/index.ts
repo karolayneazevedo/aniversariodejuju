@@ -5,7 +5,7 @@ export type GameId =
   | 'memory'
   | 'dance-challenge'
   | 'detectives'
-  | 'idol-creator'
+  | 'mural'
 
 export type NoteId = 'sabedoria' | 'memoria' | 'coragem' | 'concentracao' | 'energia' | 'inteligencia' | 'criatividade'
 

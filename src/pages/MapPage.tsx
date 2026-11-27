@@ -1,5 +1,8 @@
 import { iconArt } from '../art/assets'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import PlayerNameModal from '../components/PlayerNameModal'
+import { getPlayerName } from '../systems/ranking/ranking'
 import TopBar from '../components/TopBar'
 import StarRating from '../components/StarRating'
 import { GAMES } from '../data/games'
@@ -10,10 +13,17 @@ import { play } from '../systems/audio/audio'
 export default function MapPage() {
   const navigate = useNavigate()
   const save = useProgress((s) => s.save)
+  const [name, setName] = useState(getPlayerName)
+  // pede o nome na primeira vez, para o jogador aparecer no Ranking
+  const [asking, setAsking] = useState(() => !getPlayerName())
   return (
     <section className="screen map">
       <TopBar back="/" backLabel="Início" />
       <h1 className="map__title">Escolha um portal</h1>
+      <p className="map__player">
+        {name ? <>Olá, <b>{name}</b>! </> : null}
+        <button className="btn btn--link" onClick={() => setAsking(true)}>{name ? '✏️ trocar nome' : '✏️ colocar meu nome no ranking'}</button>
+      </p>
       <p className="map__count">{save.notes.length} de 7 notas recuperadas</p>
       <div className="portals">
         {GAMES.map((g, i) => {
@@ -41,6 +51,7 @@ export default function MapPage() {
           )
         })}
       </div>
+      {asking && <PlayerNameModal onClose={(n) => { setName(n); setAsking(false) }} />}
     </section>
   )
 }

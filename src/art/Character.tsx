@@ -3,7 +3,7 @@ import type { AccessoryType, Bangs, HairStyle, Look } from '../data/characters'
 
 // Ilustração vetorial de um personagem a partir da ficha `look`.
 // Desenhado em camadas separadas (cabelo de trás, corpo, rosto, franja, acessório)
-// para poder trocar peças no Idol Creator e reaproveitar em todos os jogos.
+// para poder reaproveitar em todos os jogos.
 
 const HAIR_BACK: Record<HairStyle, ReactElement> = {
   long: <path d="M58,92 Q54,44 100,42 Q146,44 142,92 L152,215 Q126,230 100,222 Q74,230 48,215 Z" />,

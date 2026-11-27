@@ -7,6 +7,7 @@ import AchievementsPage from '../pages/AchievementsPage'
 import GamePage from '../pages/GamePage'
 import CertificatesPage from '../pages/CertificatesPage'
 import NotFoundPage from '../pages/NotFoundPage'
+import RankingPage from '../pages/RankingPage'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/personagens" element={<CharactersPage />} />
           <Route path="/conquistas" element={<AchievementsPage />} />
           <Route path="/jogos/:slug" element={<GamePage />} />
+          <Route path="/ranking" element={<RankingPage />} />
           <Route path="/certificados" element={<CertificatesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

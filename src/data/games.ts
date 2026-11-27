@@ -45,10 +45,10 @@ export const GAMES: GameMeta[] = [
     icon: '🔍', color: '#4A7DFF', scene: 'Agência de Detetives', note: 'inteligencia', medal: 'Medalha do Detetive',
   },
   {
-    id: 'idol-creator', slug: 'idol-creator', order: 7, name: 'Idol Creator', subtitle: 'Crie seu próprio idol',
-    description: 'Monte seu idol e ganhe um card.',
-    instructions: ['Escolha cabelo, roupa e acessórios.', 'Dê um nome artístico, se quiser.', 'Salve e baixe seu card!'],
-    icon: '👗', color: '#5FF5C8', scene: 'Camarim Idol', note: 'criatividade', medal: 'Medalha da Criatividade',
+    id: 'mural', slug: 'mural', order: 7, name: 'Mural da Festa', subtitle: 'Recados para a Ana Julia',
+    description: 'Veja as fotos e deixe seu recado.',
+    instructions: ['Digite a senha da festa.', 'Veja as fotos e os recados passando.', 'Toque em “Deixar recado” e mande uma foto com a Ana Julia!'],
+    icon: '💌', color: '#5FF5C8', scene: 'Mural da Festa', note: 'criatividade', medal: 'Medalha da Criatividade',
   },
 ]
 
