@@ -10,7 +10,8 @@ import NotFoundPage from '../pages/NotFoundPage'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    // basename acompanha o BASE_PATH do build (GitHub Pages publica numa subpasta)
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <main className="app">
         <Scenery />
         <Routes>

@@ -29,6 +29,12 @@ Para testar no celular na mesma rede Wi-Fi, rode `pnpm dev --host` e abra o ende
 3. O `vercel.json` já redireciona todas as rotas para o `index.html`, então links como `/jogos/memoria` funcionam se a página for recarregada.
 4. Teste a URL pública no celular e **só então** gere o QR Code.
 
+## Publicação (GitHub Pages)
+
+O workflow `.github/workflows/pages.yml` testa, gera o build e publica a cada push na branch `master`.
+Uma vez só: no repositório, **Settings → Pages → Source: GitHub Actions**. O site fica em
+`https://<usuario>.github.io/<repo>/` (o build usa `BASE_PATH=/<repo>/` e copia o `index.html` para `404.html`).
+
 ## Estrutura
 
 ```text
