@@ -1,0 +1,41 @@
+import { useNavigate } from 'react-router-dom'
+import TopBar from '../components/TopBar'
+import StarRating from '../components/StarRating'
+import { GAMES } from '../data/games'
+import { noteById } from '../data/notes'
+import { useProgress } from '../systems/progression/store'
+import { play } from '../systems/audio/audio'
+
+export default function MapPage() {
+  const navigate = useNavigate()
+  const save = useProgress((s) => s.save)
+  return (
+    <section className="screen map">
+      <TopBar back="/" backLabel="Início" />
+      <h1 className="map__title">Escolha um portal</h1>
+      <p className="map__count">{save.notes.length} de 7 notas recuperadas</p>
+      <div className="portals">
+        {GAMES.map((g, i) => {
+          const note = noteById(g.note)
+          const got = save.notes.includes(g.note)
+          return (
+            <button
+              key={g.id}
+              className="portal"
+              style={{ ['--c' as string]: g.color, animationDelay: `${i * 0.25}s` }}
+              onClick={() => { play('tap'); navigate(`/jogos/${g.slug}`) }}
+            >
+              <span className="portal__ring"><span className="portal__icon" aria-hidden="true">{g.icon}</span></span>
+              <span className="portal__name">{g.name}</span>
+              <span className="portal__desc">{g.description}</span>
+              <span className="portal__status">
+                <span className={`portal__note ${got ? 'lit' : ''}`} style={{ color: note.color }} title={note.name}>{note.symbol}</span>
+                <StarRating stars={save.games[g.id]?.bestStars ?? 0} size="sm" />
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
