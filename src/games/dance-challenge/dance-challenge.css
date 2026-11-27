@@ -1,0 +1,131 @@
+/* Dance Challenge · Superstar — classes prefixadas com dance- */
+.dance { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; }
+
+/* ───────── Escolha ───────── */
+.dance-setup { gap: 10px; }
+.dance-title { font-family: 'Fredoka', sans-serif; font-size: 1.7rem; margin: 0; }
+.dance-sub { margin: 4px 0 0; font-weight: 800; color: var(--muted); }
+.dance-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dance-cast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.dance-castbtn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; min-height: 56px;
+  border-radius: 14px; background: #ffffff10; border: 2px solid #ffffff2a; font-size: 0.72rem; font-weight: 800;
+  min-width: 0; overflow: hidden;
+}
+.dance-castbtn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dance-castbtn--on { border-color: var(--gold); background: #FFD66B2a; box-shadow: 0 0 12px #FFD66B88; }
+.dance-castbtn--on span::before { content: '✓ '; }
+.dance-slow { width: 100%; min-height: 48px; }
+
+/* ───────── Palco ───────── */
+.dance-stage {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  height: 210px; border-radius: 24px; overflow: hidden; border: 2px solid #ffffff22;
+  background:
+    radial-gradient(ellipse 60% 80% at 25% 0%, #F45BB544, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 75% 0%, #54DFF044, transparent 70%),
+    linear-gradient(180deg, #2a1466, #21113F 70%, #3a1d6e);
+}
+.dance-stage::after {
+  content: ''; position: absolute; left: 10%; right: 10%; bottom: 18px; height: 26px; border-radius: 50%;
+  background: radial-gradient(ellipse, #FFD66B66, transparent 70%); z-index: 0;
+}
+.dance-stage--go { border-color: var(--gold); box-shadow: inset 0 0 24px #FFD66B55; }
+.dance-stage--show { border-color: var(--cyan); }
+.dance-stage__name { position: absolute; top: 8px; left: 12px; font-size: 0.8rem; font-weight: 800; color: var(--muted); z-index: 2; }
+.dance-dancer { position: relative; z-index: 1; animation: dance-bob 1s ease-in-out infinite; }
+.dance-body { display: block; transform-origin: 50% 85%; }
+.dance-body .character { display: block; }
+.dance-poselabel { position: relative; z-index: 2; margin: 0 0 6px; min-height: 1.3em; font-weight: 800; font-size: 0.95rem; text-shadow: 0 2px 6px #000; }
+
+.dance-pose--up { animation: dance-up 0.5s ease-out; }
+.dance-pose--down { animation: dance-down 0.5s ease-out; }
+.dance-pose--left { animation: dance-left 0.5s ease-out; }
+.dance-pose--right { animation: dance-right 0.5s ease-out; }
+.dance-pose--jump { animation: dance-jump 0.55s ease-out; }
+.dance-pose--spin { animation: dance-spin 0.6s ease-in-out; }
+.dance-pose--clap { animation: dance-clap 0.5s ease-out; }
+.dance-pose--star { animation: dance-star 0.7s ease-out; }
+
+@keyframes dance-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes dance-up { 40% { transform: translateY(-8px) scaleY(1.08); } }
+@keyframes dance-down { 40% { transform: translateY(8px) scaleY(0.88); } }
+@keyframes dance-left { 40% { transform: translateX(-14px) rotate(-12deg); } }
+@keyframes dance-right { 40% { transform: translateX(14px) rotate(12deg); } }
+@keyframes dance-jump { 45% { transform: translateY(-38px); } 75% { transform: translateY(0) scaleY(0.94); } }
+@keyframes dance-spin { 25% { transform: scaleX(0.1); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0.1); } 100% { transform: scaleX(1); } }
+@keyframes dance-clap { 30% { transform: scale(1.1); filter: brightness(1.5) drop-shadow(0 0 10px #FFD66B); } }
+@keyframes dance-star { 40% { transform: scale(1.18); filter: brightness(1.4) drop-shadow(0 0 18px #FFD66B); } }
+
+/* ───────── Faixa de passos ───────── */
+.dance-strip { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.dance-chip {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  font-size: 1.1rem; background: #ffffff10; border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+}
+.dance-chip--next { opacity: 0.55; }
+.dance-chip--seen { opacity: 0.85; }
+.dance-chip--now {
+  border: 3px solid #fff; background: color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 0 12px var(--c); transform: scale(1.15);
+}
+.dance-chip--ok { background: color-mix(in srgb, var(--c) 30%, transparent); }
+.dance-chip--bad { border: 3px solid #ff5c7a; background: #ff5c7a33; }
+.dance-chip__mark {
+  position: absolute; right: -5px; bottom: -5px; width: 16px; height: 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.65rem; background: #2fd4a8; color: #10182F;
+}
+.dance-chip__mark--bad { background: #ff5c7a; color: #fff; }
+
+/* ───────── Feedback e tempo ───────── */
+.dance-feedback { margin: 8px 0 4px; min-height: 2.6em; text-align: center; font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.dance-feedback--ok { color: var(--gold); }
+.dance-feedback--bad { color: #FF8A5C; }
+.dance-hot { color: var(--gold); box-shadow: 0 0 10px #FFD66B66; }
+.dance-timer { height: 10px; margin: 0 4px 10px; border-radius: 999px; background: #ffffff14; overflow: hidden; }
+.dance-timer__bar { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+.dance-timer__bar--low { background: #FF8A5C; }
+
+/* ───────── Botões de passo (4×2) ───────── */
+.dance-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dance-key {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 68px; min-width: 56px; padding: 6px 2px; border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #21113F), color-mix(in srgb, var(--c) 22%, #21113F));
+  border: 3px solid var(--c); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 40%, #000);
+  transition: transform 0.1s, opacity 0.2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.dance-key:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 40%, #000); }
+.dance-key__icon { font-size: 1.7rem; line-height: 1; }
+.dance-key__label { font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.dance-key__num { position: absolute; top: 3px; right: 7px; font-size: 0.6rem; opacity: 0.6; }
+.dance-pad--locked .dance-key { opacity: 0.45; cursor: default; }
+.dance-pad--locked .dance-key:active { transform: none; }
+.dance-key--ok { border-color: #fff; box-shadow: 0 0 16px #2fd4a8, 0 4px 0 #1a7a62; }
+.dance-key--ok .dance-key__icon { animation: dance-pop 0.3s ease-out; }
+.dance-key--bad { border-color: #ff5c7a; border-style: dashed; }
+.dance-key--bad .dance-key__icon { animation: dance-shake 0.3s ease-out; }
+.dance-key--hint { outline: 4px dashed var(--gold); outline-offset: 2px; animation: dance-glow 1s ease-in-out infinite; }
+@keyframes dance-pop { 50% { transform: scale(1.3); } }
+@keyframes dance-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes dance-glow { 50% { box-shadow: 0 0 22px var(--gold); } }
+
+@media (max-width: 360px) {
+  .dance-stage { height: 190px; }
+  .dance-pad { gap: 6px; }
+  .dance-key { min-height: 62px; }
+  .dance-key__label { font-size: 0.7rem; }
+  .dance-chip { width: 30px; height: 30px; font-size: 1rem; }
+}
+
+/* Sem animação: a pose fica parada (transform estático) e o rótulo da pose aparece embaixo. */
+@media (prefers-reduced-motion: reduce) {
+  .dance-pose--up { transform: translateY(-8px) scaleY(1.06); }
+  .dance-pose--down { transform: translateY(8px) scaleY(0.9); }
+  .dance-pose--left { transform: rotate(-10deg); }
+  .dance-pose--right { transform: rotate(10deg); }
+  .dance-pose--jump { transform: translateY(-24px); }
+  .dance-pose--spin { transform: scaleX(-1); }
+  .dance-pose--clap { filter: brightness(1.4); transform: scale(1.06); }
+  .dance-pose--star { filter: brightness(1.3) drop-shadow(0 0 14px #FFD66B); transform: scale(1.1); }
+}

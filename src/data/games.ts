@@ -11,13 +11,13 @@ export const GAMES: GameMeta[] = [
   {
     id: 'star-sequences', slug: 'sequencias', order: 2, name: 'Desafio das Estrelas', subtitle: 'Sequências mágicas',
     description: 'Observe as luzes e repita a sequência.',
-    instructions: ['Olhe as estrelas acenderem.', 'Toque nelas na mesma ordem.', 'A cada rodada fica mais longo!'],
+    instructions: ['Escolha o modo e o nível.', 'Olhe os cristais acenderem.', 'Toque neles na mesma ordem. A cada nível fica mais longo!'],
     icon: '⭐', color: '#54DFF0', scene: 'Palco das Estrelas', note: 'memoria', medal: 'Medalha da Memória',
   },
   {
-    id: 'magic-arena', slug: 'arena', order: 3, name: 'Arena Mágica', subtitle: 'Batalha das Criaturas',
+    id: 'magic-arena', slug: 'arena', order: 3, name: 'Arena Mágica', subtitle: 'Batalha dos Demônios',
     description: 'Escolha um idol e purifique as criaturas.',
-    instructions: ['Escolha seu idol.', 'Em cada turno, escolha uma ação.', 'Use o poder especial quando a energia encher!'],
+    instructions: ['Escolha a trilha e sua caçadora da PRISMA.', 'Olhe a pista da criatura: defenda quando aparecer ⚠️!', 'Use o poder especial quando a energia encher!'],
     icon: '⚡', color: '#F45BB5', scene: 'Arena Mágica', note: 'coragem', medal: 'Medalha da Coragem',
   },
   {
@@ -35,7 +35,7 @@ export const GAMES: GameMeta[] = [
   {
     id: 'dance-challenge', slug: 'danca', order: 5, name: 'Dance Challenge', subtitle: 'Superstar',
     description: 'Repita os passos da coreografia.',
-    instructions: ['Veja os passos.', 'Toque nos botões na mesma ordem.', 'Vire Superstar!'],
+    instructions: ['Escolha o modo e seu dançarino.', 'Veja os passos e toque nos botões na mesma ordem.', 'Vire Superstar!'],
     icon: '💃', color: '#FF8A5C', scene: 'Palco Superstar', note: 'energia', medal: 'Medalha Superstar',
   },
   {

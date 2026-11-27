@@ -7,7 +7,13 @@ import type { GameId, GameProps } from '../types'
 
 // Cada jogo é carregado só quando aberto (code-splitting: a primeira tela fica leve).
 const REGISTRY: Partial<Record<GameId, LazyExoticComponent<ComponentType<GameProps>>>> = {
+  academy: lazy(() => import('../games/academy/AcademyGame')),
+  'magic-arena': lazy(() => import('../games/magic-arena/MagicArenaGame')),
   memory: lazy(() => import('../games/memory/MemoryGame')),
+  'star-sequences': lazy(() => import('../games/star-sequences/StarSequencesGame')),
+  detectives: lazy(() => import('../games/detectives/DetectivesGame')),
+  'idol-creator': lazy(() => import('../games/idol-creator/IdolCreatorGame')),
+  'dance-challenge': lazy(() => import('../games/dance-challenge/DanceChallengeGame')),
 }
 
 export default function GamePage() {

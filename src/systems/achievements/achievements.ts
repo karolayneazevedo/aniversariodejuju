@@ -24,8 +24,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     check: (s) => stars(s, 'dance-challenge') >= 3 },
   { id: 'estrategista', name: 'Estrategista', description: '3 estrelas na Arena Mágica.', icon: '🛡️',
     check: (s) => stars(s, 'magic-arena') >= 3 },
-  { id: 'criador-estrelas', name: 'Criador de Estrelas', description: 'Crie 3 idols no Idol Creator.', icon: '✨',
-    check: (s) => s.creations.length >= 3 },
+  { id: 'criador-estrelas', name: 'Criador de Estrelas', description: 'Salve seu primeiro card no Idol Creator.', icon: '✨',
+    check: (s) => s.creations.length >= 1 },
   { id: 'lenda-kpop', name: 'Lenda K-pop', description: '3 estrelas em todos os jogos.', icon: '👑',
     check: (s) => GAME_IDS.every((id) => stars(s, id) >= 3) },
 ]

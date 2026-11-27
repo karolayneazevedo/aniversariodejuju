@@ -1,7 +1,25 @@
 # K-POP UNIVERSE — THE SEVEN LOST NOTES
 ## Proposta inicial (Primeira Tarefa) — para aprovação
 
-> Status: **aguardando aprovação**. Nenhuma arte definitiva foi gerada ainda.
+> ⚠️ **Atualização de 27/11 (decisão da dona do projeto):** o jogo usa a **temática e os nomes de personagens do filme**. Esta tabela substitui os nomes abaixo:
+>
+> | Na proposta | Agora | Grupo |
+> |---|---|---|
+> | Lyra | **Rumi** | PRISMA: idols **caçadoras de demônios** que cantam para manter o **Véu de Luz** |
+> | Taya | **Zoey** | PRISMA |
+> | Selene | **Mira** | PRISMA |
+> | Íris | **Íris** | PRISMA |
+> | Orion | **Jinu** | **ECLIPSE**: boy band de **demônios** (antes SOLARIS) |
+> | Blaze | **Abby** | ECLIPSE |
+> | Kael | **Mystery** | ECLIPSE |
+> | Rio | **Baby** | ECLIPSE |
+> | Echo | **Romance** | ECLIPSE |
+> | Maestro Silêncio | **Rei das Sombras** | vilão que comanda a ECLIPSE |
+>
+> **Continua original:** aparência, figurinos, poderes, logo, músicas e os nomes dos grupos. Não usar Huntrix, Saja Boys, Honmoon, Gwi-Ma, arte, logo nem letras do filme. O site mostra o aviso "jogo feito por fã, sem fins lucrativos".
+> Fonte de verdade dos dados: `src/data/characters.ts`.
+
+> Status original: aguardando aprovação. Nenhuma arte definitiva foi gerada ainda.
 > Prévia navegável do conceito (logo, tela inicial, elenco em esboço vetorial): `npm run dev` na pasta do projeto.
 
 ---

@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "art": "node tools/import-art.mjs"
   },
   "dependencies": {
     "html-to-image": "1",
@@ -33,6 +34,7 @@
     "eslint-plugin-react-hooks": "5",
     "globals": "^17.14.0",
     "jsdom": "25",
+    "sharp": "0.33",
     "typescript": "5",
     "typescript-eslint": "8",
     "vite": "6",

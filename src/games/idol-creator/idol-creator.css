@@ -1,0 +1,167 @@
+/* ───────── Idol Creator (classes prefixadas idol-) ───────── */
+
+.idol { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.idol button:focus-visible, .idol input:focus-visible, .idol-viewer button:focus-visible {
+  outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #7138C8;
+}
+
+/* prévia (fixa no topo no celular) */
+.idol-preview {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 8px; margin: 0 -8px;
+  background: #21113Fe6; border-bottom: 2px solid #5FF5C855; border-radius: 0 0 22px 22px;
+  backdrop-filter: blur(8px);
+}
+.idol-preview__stage {
+  display: block; height: clamp(150px, 34vh, 340px); width: auto; aspect-ratio: 3 / 4; max-width: 100%;
+  border-radius: 18px; box-shadow: 0 0 22px #5FF5C866;
+}
+.idol-preview__meta { display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; max-width: 100%; }
+.idol-preview__name { font-size: 1.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idol-preview__count { flex: none; font-weight: 800; font-size: 0.95rem; color: #5FF5C8; }
+.idol-toolbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 360px; }
+.idol-toolbar .btn--small { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; min-height: 48px; font-size: 0.82rem; line-height: 1.1; border-radius: 16px; }
+.idol-toolbar .btn--small span { font-size: 1.1rem; }
+
+/* abas */
+.idol-editor { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.idol-editor > * { flex: none; }
+.idol-tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+.idol-tab {
+  flex: none; scroll-snap-align: start; min-height: 48px; padding: 8px 14px; border-radius: 999px;
+  background: #ffffff14; border: 2px solid #ffffff33; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1rem; white-space: nowrap;
+}
+.idol-tab--done { border-color: #5FF5C899; }
+.idol-tab--done::after { content: ' ✓'; color: #5FF5C8; }
+.idol-tab--on { background: #5FF5C833; border-color: #5FF5C8; box-shadow: 0 0 14px #5FF5C877; }
+
+.idol-panel { background: #ffffff0d; border: 2px solid #ffffff1f; border-radius: 20px; padding: 12px; min-width: 0; }
+.idol-group { border: none; padding: 0; margin: 0 0 14px; min-width: 0; }
+.idol-group:last-child { margin-bottom: 0; }
+.idol-group__title { display: block; padding: 0; margin-bottom: 8px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; color: #5FF5C8; }
+.idol-tip { margin: 4px 0; color: var(--muted, #BDA7FF); font-size: 0.95rem; }
+
+.idol-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.idol-opt {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 64px; padding: 8px 2px; border-radius: 16px; text-align: center;
+  background: #ffffff12; border: 2px solid #ffffff33; transition: transform 0.12s;
+}
+.idol-opt:active { transform: scale(0.95); }
+.idol-opt__icon { font-size: 1.6rem; line-height: 1; }
+.idol-opt__label { font-weight: 800; font-size: 0.86rem; line-height: 1.15; overflow-wrap: break-word; max-width: 100%; }
+.idol-opt__hint { color: var(--muted, #BDA7FF); font-size: 0.75rem; line-height: 1.1; }
+.idol-opt--on { background: #5FF5C833; border-color: #5FF5C8; box-shadow: 0 0 14px #5FF5C877; }
+.idol-opt--locked { opacity: 0.55; border-style: dashed; cursor: not-allowed; }
+
+.idol-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.idol-swatch {
+  width: 48px; height: 48px; border-radius: 50%; border: 3px solid #ffffff55; display: grid; place-items: center;
+  font-weight: 900; color: #21113F; text-shadow: 0 0 3px #fff; box-shadow: inset 0 -4px 0 #0003;
+}
+.idol-swatch--on { border-color: #fff; box-shadow: 0 0 0 3px #5FF5C8, 0 0 14px #5FF5C8; }
+
+.idol-name { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.idol-name__input {
+  flex: 1 1 160px; min-width: 0; min-height: 52px; padding: 10px 14px; border-radius: 16px;
+  border: 2px solid #5FF5C8; background: #0a0322aa; color: #fff7ff; font: 700 1.2rem 'Fredoka', 'Nunito', sans-serif;
+}
+.idol-name__input::placeholder { color: #BDA7FF99; }
+
+.idol-status { margin: 0; padding: 10px 14px; border-radius: 14px; font-weight: 800; text-align: center; }
+.idol-status--ok { background: #5FF5C822; border: 2px solid #5FF5C8; }
+.idol-status--warn { background: #FFD66B22; border: 2px solid #FFD66B; color: #FFE9A8; }
+
+.idol-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.idol-actions .btn { width: 100%; }
+.idol-actions .btn--play { font-size: 1.3rem; padding: 12px 20px; }
+.idol-actions__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.idol-actions__row .btn { flex: 1 1 130px; width: auto; min-height: 48px; }
+.idol-finish { background: linear-gradient(90deg, #FFD66B, #F45BB5) !important; color: #21113F; }
+
+/* galeria */
+.idol-gallery { background: #ffffff0d; border: 2px solid #ffffff1f; border-radius: 20px; padding: 12px; }
+.idol-gallery__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; justify-items: center; }
+.idol-gallery__item { background: none; border: none; padding: 4px; border-radius: 14px; }
+.idol-gallery__item:hover .idol-card { transform: translateY(-3px); }
+.idol-viewer { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; min-width: 0; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 4px; }
+.idol-viewer .idol-card { font-size: 14px; flex: none; }
+
+/* tela do card */
+.idol-cardview { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
+.idol-cardside { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
+
+/* ───────── Card colecionável (medidas em em para escalar) ───────── */
+.idol-card {
+  --frame: linear-gradient(135deg, #F45BB5, #54DFF0);
+  --inner: #21113F;
+  font-size: 16px; width: min(18em, 100%); padding: 0.45em; border-radius: 1.25em;
+  background: var(--frame); box-shadow: 0 0 1.4em #F45BB566;
+  font-family: 'Fredoka', 'Nunito', 'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif; color: #fff7ff;
+  transition: transform 0.15s;
+}
+.idol-card--mini { font-size: 7.4px; box-shadow: none; }
+.idol-card__inner {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+  padding: 0.55em 0.55em 0.6em; border-radius: 0.9em; background: var(--inner); overflow: hidden;
+}
+.idol-card__top { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 0.4em; }
+.idol-card__group { padding: 0.15em 0.6em; border-radius: 999px; font-weight: 700; font-size: 0.8em; color: #fff; text-shadow: 0 1px 0 #0006; white-space: nowrap; }
+.idol-card__brand { font-size: 0.6em; font-weight: 700; letter-spacing: 0.08em; color: #FFD66B; white-space: nowrap; }
+.idol-card__art { width: 100%; border-radius: 0.7em; overflow: hidden; box-shadow: 0 0 0 0.15em #ffffff44; line-height: 0; }
+.idol-card__art .idol-stage { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.idol-card__name { max-width: 100%; font-size: 1.45em; font-weight: 700; line-height: 1.15; text-align: center; white-space: nowrap; text-shadow: 0 0.08em 0 #7138C8, 0 0 0.5em #F45BB5aa; }
+.idol-card__name--long { font-size: 1.12em; }
+.idol-card__power { font-size: 0.85em; font-weight: 700; text-align: center; }
+.idol-card__power span { color: #fff7ff; }
+.idol-card__date { font-size: 0.55em; color: #BDA7FF; font-family: 'Nunito', 'Trebuchet MS', system-ui, sans-serif; }
+
+.idol-frame--neon { --frame: linear-gradient(135deg, #F45BB5, #7138C8 50%, #54DFF0); }
+.idol-frame--dourada { --frame: linear-gradient(135deg, #fff3b0, #FFD66B 30%, #c9962a 55%, #FFE9A8 80%, #c9962a); --inner: #2a1650; box-shadow: 0 0 1.4em #FFD66B77; }
+.idol-frame--dourada .idol-card__inner { box-shadow: inset 0 0 0 0.12em #FFD66B; }
+.idol-frame--holografica { --frame: conic-gradient(from 30deg, #F45BB5, #FFD66B, #5FF5C8, #54DFF0, #BDA7FF, #F45BB5); box-shadow: 0 0 1.4em #54DFF077; }
+.idol-frame--holografica .idol-card__inner { background: linear-gradient(160deg, #2a1650, #21113F 60%, #1b2a6e); }
+.idol-frame--eclipse { --frame: linear-gradient(160deg, #9B5CFF, #140828 55%, #9B5CFF); --inner: #140828; box-shadow: 0 0 1.4em #9B5CFF88; }
+.idol-frame--eclipse .idol-card__inner::after { content: '🌙'; position: absolute; right: 0.5em; bottom: 0.4em; font-size: 0.9em; }
+.idol-frame--doce { --frame: repeating-linear-gradient(45deg, #ffb9dc 0 0.7em, #fff7ff 0.7em 1.4em); --inner: #3a1a5e; box-shadow: 0 0 1.4em #ffb9dc88; }
+.idol-frame--lendaria {
+  --frame: conic-gradient(from 0deg, #FFD66B, #fff3b0, #F45BB5, #FFD66B, #54DFF0, #FFD66B);
+  --inner: linear-gradient(180deg, #3a1a6e, #21113F); padding: 0.6em; box-shadow: 0 0 1.8em #FFD66B99;
+}
+.idol-frame--lendaria .idol-card__inner::before { content: '★'; position: absolute; left: 0.45em; bottom: 0.3em; color: #FFD66B; font-size: 1.1em; }
+.idol-frame--lendaria .idol-card__inner::after { content: '★'; position: absolute; right: 0.45em; bottom: 0.3em; color: #FFD66B; font-size: 1.1em; }
+
+/* alto contraste */
+.idol--hc .idol-opt, .idol--hc .idol-tab, .idol--hc .idol-panel, .idol--hc .btn--small { background: #000; border-color: #fff; border-width: 3px; }
+.idol--hc .idol-opt--on, .idol--hc .idol-tab--on { background: #fff; color: #000; box-shadow: none; }
+.idol--hc .idol-opt--on .idol-opt__hint { color: #222; }
+.idol--hc .idol-swatch { border-color: #fff; border-width: 4px; }
+.idol--hc .idol-swatch--on { box-shadow: 0 0 0 4px #000, 0 0 0 7px #fff; }
+.idol--hc .idol-group__title, .idol--hc .idol-tip, .idol--hc .idol-opt__hint { color: #fff; }
+.idol--hc .idol-preview { background: #000; border-color: #fff; }
+
+/* celular em pé: a prévia fica sempre visível e só as opções rolam
+   (não depende de position: sticky, que um ancestral com overflow: hidden desativa) */
+@media (max-width: 819px) {
+  .idol:not(.idol--card) { height: calc(100dvh - 150px); min-height: 440px; }
+  .idol:not(.idol--card) .idol-preview { position: relative; flex: none; }
+  .idol:not(.idol--card) .idol-preview__stage { height: clamp(130px, 30dvh, 300px); }
+  .idol:not(.idol--card) .idol-editor { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 8px; }
+}
+
+/* telas largas: duas áreas */
+@media (min-width: 820px) {
+  .idol:not(.idol--card) { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; align-items: start; gap: 20px; }
+  .idol-preview { top: 16px; margin: 0; border-radius: 22px; border: 2px solid #5FF5C855; }
+  .idol-preview__stage { height: auto; width: 100%; }
+  .idol-cardview { flex-direction: row; align-items: flex-start; justify-content: center; }
+  .idol-cardview > .idol-card { font-size: 18px; flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idol-opt, .idol-card { transition: none; }
+}

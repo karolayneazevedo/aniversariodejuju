@@ -1,0 +1,79 @@
+/* Desafio das Estrelas — classes prefixadas seq- */
+
+/* ── escolha de modo/nível ── */
+.seq-setup { width: 100%; box-sizing: border-box; }
+.seq-lead { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.seq-lead strong { font-family: 'Fredoka', sans-serif; color: var(--cyan, #54DFF0); font-size: 1.2rem; }
+.seq-label { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; margin: 6px 0 0; }
+.seq-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.seq-choices--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seq-choice {
+  min-height: 56px; padding: 8px 6px; border-radius: 18px; font-family: 'Fredoka', sans-serif; font-weight: 700;
+  font-size: 1.05rem; color: inherit; background: #ffffff12; border: 3px solid #ffffff33; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0;
+}
+.seq-choice small { font-size: 0.75rem; letter-spacing: -1px; }
+.seq-choice--on { background: #54DFF033; border-color: var(--cyan, #54DFF0); box-shadow: 0 0 14px #54DFF077; }
+.seq-choice--on::after { content: '✓'; font-size: 0.85rem; line-height: 1; }
+.seq-slow { width: 100%; flex-direction: row; }
+.seq-slow.seq-choice--on::after { content: none; }
+.seq-record { margin: 0; color: var(--gold, #FFD66B); font-weight: 800; }
+
+/* ── partida ── */
+.seq { max-width: 560px; margin: 0 auto; padding: 0 4px; box-sizing: border-box; }
+.seq-status {
+  text-align: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.2rem;
+  min-height: 2.8em; margin: 0 0 6px; display: flex; align-items: center; justify-content: center;
+}
+.seq-status--input { color: var(--cyan, #54DFF0); }
+.seq-status--success, .seq-status--won { color: var(--gold, #FFD66B); }
+.seq-status--error, .seq-status--over { color: #FFB9DC; }
+
+.seq-progress { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; }
+.seq-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ffffff66; background: transparent; box-sizing: border-box; }
+.seq-dot--seen { background: #BDA7FF; border-color: #BDA7FF; }
+.seq-dot--ok { background: var(--gold, #FFD66B); border-color: #fff; }
+.seq-dot--bad { background: #ff5c7a; border-color: #fff; border-radius: 4px; }
+
+.seq-stage {
+  display: grid; grid-template-columns: repeat(var(--seq-cols, 2), minmax(0, 1fr)); gap: 14px;
+  max-width: calc(var(--seq-cols, 2) * 150px); margin: 0 auto; padding: 14px; border-radius: 28px;
+  background: radial-gradient(circle at 50% 0%, #7138C855, transparent 70%), #ffffff0a;
+  border: 2px solid #54DFF044;
+}
+.seq-stage--locked .seq-pad { cursor: default; }
+
+.seq-pad {
+  position: relative; aspect-ratio: 1; min-width: 72px; min-height: 72px; padding: 0; border-radius: 26px; cursor: pointer;
+  color: inherit; background: color-mix(in srgb, var(--pad) 28%, #21113F); border: 4px solid color-mix(in srgb, var(--pad) 60%, transparent);
+  display: grid; place-items: center; transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.seq-pad__face {
+  width: 78%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: #21113Fcc; border: 3px solid transparent;
+}
+.seq-pad__face svg { width: 80%; height: auto; }
+.seq-glyph { font-size: clamp(2.4rem, 12vw, 3.4rem); font-weight: 800; line-height: 1; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', sans-serif; }
+
+/* aceso: muda cor, borda e brilho (funciona mesmo sem animação) */
+.seq-pad--lit {
+  background: var(--pad); border-color: #fff; transform: scale(1.06);
+  box-shadow: 0 0 0 4px #ffffffaa, 0 0 34px 8px var(--pad);
+}
+.seq-pad--lit .seq-pad__face { border-color: #fff; background: #21113F; }
+.seq-pad--hint { border-color: #fff; border-style: dashed; box-shadow: 0 0 0 4px var(--gold, #FFD66B); }
+.seq-pad__tag {
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--gold, #FFD66B); color: #21113F;
+}
+
+@media (hover: hover) {
+  .seq-stage:not(.seq-stage--locked) .seq-pad:hover { border-color: #ffffffcc; }
+}
+
+@media (max-width: 360px) {
+  .seq-stage { gap: 10px; padding: 10px; }
+  .seq-choice { font-size: 0.95rem; }
+  .seq-status { font-size: 1.05rem; }
+}

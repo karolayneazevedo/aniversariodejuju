@@ -3,6 +3,7 @@ import type { GameProps } from '../../types'
 import Character from '../../art/Character'
 import MagicSymbol, { SYMBOLS, type SymbolId } from '../../art/Symbol'
 import { CHARACTERS, characterById } from '../../data/characters'
+import { cardArt } from '../../art/assets'
 import { play } from '../../systems/audio/audio'
 import { createGame, flip, hideOpen, isComplete, isResolving, scoreFor, starsFor } from './engine'
 
@@ -10,10 +11,13 @@ import { createGame, flip, hideOpen, isComplete, isResolving, scoreFor, starsFor
 const PAIR_IDS = [...CHARACTERS.map((c) => c.id), ...(Object.keys(SYMBOLS) as SymbolId[])]
 const COLUMNS: Record<number, number> = { 6: 3, 8: 4, 12: 4, 15: 5 }
 const MISMATCH_DELAY = 850
+const BACK = cardArt('back')
 
 const labelOf = (pairId: string) => characterById(pairId)?.name ?? SYMBOLS[pairId as SymbolId]?.label ?? pairId
 
 function Face({ pairId }: { pairId: string }) {
+  const art = cardArt(pairId)
+  if (art) return <img className="mcard__img" src={art} alt="" draggable={false} />
   const ch = characterById(pairId)
   if (ch) return <Character look={ch.look} crop="bust" aura={false} size={100} title={ch.name} />
   return <MagicSymbol id={pairId as SymbolId} size={100} />
@@ -124,7 +128,7 @@ export default function MemoryGame({ difficulty, onFinish }: GameProps) {
               aria-disabled={c.matched || isResolving(state)}
             >
               <span className="mcard__inner">
-                <span className="mcard__back" aria-hidden="true">✦</span>
+                <span className="mcard__back" aria-hidden="true">{BACK ? <img className="mcard__img" src={BACK} alt="" draggable={false} /> : '✦'}</span>
                 <span className="mcard__front" aria-hidden={!up}>{up && <Face pairId={c.pairId} />}</span>
               </span>
             </button>
