@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameProps } from '../../types'
-import Character from '../../art/Character'
+import CharacterArt from '../../art/CharacterArt'
 import { characterById } from '../../data/characters'
 import { play, playPitch } from '../../systems/audio/audio'
 import CreatureArt, { type CreatureArtId } from './CreatureArt'
@@ -26,7 +26,7 @@ const STARS = ['', '★', '★★', '★★★', '★★★★']
 
 function Foe({ data, size }: { data: CreatureData; size: number }) {
   const ch = data.characterId ? characterById(data.characterId) : undefined
-  if (ch) return <Character look={ch.look} crop="full" size={Math.round(size * 0.72)} title={data.name} />
+  if (ch) return <CharacterArt character={ch} crop="full" size={Math.round(size * 0.72)} title={data.name} />
   return <CreatureArt id={data.id as CreatureArtId} size={size} title={data.name} />
 }
 
@@ -168,7 +168,7 @@ export default function MagicArenaGame({ onFinish }: GameProps) {
             return (
               <button key={id} role="radio" aria-checked={on} className={`arena-hero-card ${on ? 'arena-hero-card--on' : ''}`}
                 style={{ ['--hc' as string]: ch.look.aura }} onClick={() => { play('tap'); setHeroId(id) }}>
-                <Character look={ch.look} crop="bust" size={64} aura={false} title={ch.name} />
+                <CharacterArt character={ch} crop="bust" size={64} aura={false} title={ch.name} />
                 <strong>{ch.name}</strong>
                 <small className="arena-hero-card__role">{h.title}</small>
                 <span className="arena-stats" aria-label={`Brilho ${h.bars.brilho}, ataque ${h.bars.ataque}, defesa ${h.bars.defesa}, energia ${h.bars.energia}, de 5`}>
@@ -239,7 +239,7 @@ export default function MagicArenaGame({ onFinish }: GameProps) {
 
       <section className="arena-me" aria-label={heroCh.name}>
         <div key={`me-${seq}`} className={`arena-me__art ${fxClasses(b.fx, 'hero')} ${hero.shield > 0 ? 'arena-me__art--shield' : ''}`}>
-          <Character look={heroCh.look} crop="bust" size={72} aura={false} title={heroCh.name} />
+          <CharacterArt character={heroCh} crop="bust" size={72} aura={false} title={heroCh.name} />
           <Floaters fx={b.fx} target="hero" seq={seq} />
         </div>
         <div className="arena-me__bars">

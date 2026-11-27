@@ -83,3 +83,15 @@ describe('Memória Mágica', () => {
     expect(b.cards.map((c) => c.pairId)).not.toEqual(a.cards.map((c) => c.pairId))
   })
 })
+
+describe('pares preferidos', () => {
+  it('sempre inclui os preferidos e completa com os outros', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const g = createGame(6, IDS, seeded(seed), [IDS[0], IDS[IDS.length - 1]])
+      const ids = new Set(g.cards.map((c) => c.pairId))
+      expect(ids.size).toBe(6)
+      expect(ids.has(IDS[0])).toBe(true)
+      expect(ids.has(IDS[IDS.length - 1])).toBe(true)
+    }
+  })
+})

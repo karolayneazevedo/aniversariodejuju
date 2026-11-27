@@ -300,3 +300,15 @@ a.btn { display: inline-block; text-decoration: none; color: inherit; text-align
 .mcard__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .sheet__panel { max-height: calc(100dvh - 32px); overflow-y: auto; }
+
+/* Personagem com arte final (CharacterArt) */
+.char-art { display: inline-block; position: relative; flex-shrink: 0; line-height: 0; }
+.char-art img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block;
+  filter: drop-shadow(0 0 10px var(--char-aura)) drop-shadow(0 4px 6px rgb(0 0 0 / .25)); }
+.char-art--bust img { object-fit: cover; object-position: center 70%; }
+
+/* Fundo ilustrado por jogo (Scenery com src/assets/backgrounds/<slug>.webp) */
+.scenery__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
+/* escurece um pouco para os painéis e as cartas continuarem legíveis */
+.scenery--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(10 3 34 / .35), rgb(10 3 34 / .55)); }
+.scenery__photo--soft { filter: blur(3px) saturate(1.15); transform: scale(1.04); }

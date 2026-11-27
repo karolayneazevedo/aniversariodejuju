@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Character from '../art/Character'
+import CharacterArt from '../art/CharacterArt'
 import TopBar from '../components/TopBar'
 import Modal from '../components/Modal'
 import { CHARACTERS, GROUPS, byGroup, type CharacterData } from '../data/characters'
@@ -16,7 +16,7 @@ export default function CharactersPage() {
           <div className="group__cards">
             {byGroup(g.id).map((c) => (
               <button key={c.id} className="card" onClick={() => setOpen(c)} style={{ ['--glow' as string]: c.look.aura }}>
-                <div className="card__art"><Character look={c.look} size={130} title={c.name} /></div>
+                <div className="card__art"><CharacterArt character={c} size={130} title={c.name} /></div>
                 <div className="card__name">{c.name}</div>
                 <div className="card__group" style={{ color: g.color }}>{c.role}</div>
               </button>
@@ -26,7 +26,7 @@ export default function CharactersPage() {
       ))}
       {open && (
         <Modal onClose={() => setOpen(null)} glow={open.look.aura}>
-          <div className="sheet__art"><Character look={open.look} size={220} title={open.name} className="float" /></div>
+          <div className="sheet__art"><CharacterArt character={open} size={220} title={open.name} className="float" /></div>
           <div className="sheet__info">
             <div className="sheet__number">#{String(CHARACTERS.indexOf(open) + 1).padStart(2, '0')}</div>
             <h2>{open.name}</h2>

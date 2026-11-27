@@ -40,7 +40,7 @@ describe('Banco de perguntas', () => {
 
   it('cobre todas as categorias e tem perguntas ilustradas válidas', () => {
     const cats = new Set(QUESTIONS.map((x) => x.category))
-    expect([...cats].sort()).toEqual(['curiosidades', 'gerais', 'logica', 'musica', 'observacao', 'personagens', 'poderes'])
+    expect([...cats].sort()).toEqual(['curiosidades', 'filme', 'gerais', 'logica', 'musica', 'observacao', 'personagens', 'poderes'])
     const images = QUESTIONS.filter((x) => x.image)
     expect(images.length).toBeGreaterThanOrEqual(10)
     for (const x of images) {
@@ -219,5 +219,14 @@ describe('Estrelas e resultado', () => {
     expect(finish(2)).toBe(false)
     expect(cb).toHaveBeenCalledTimes(1)
     expect(cb).toHaveBeenCalledWith(1)
+  })
+})
+
+describe('Perguntas do filme (quiz-filme.json)', () => {
+  it('as 30 entram no banco, 10 por nível, com resposta correta válida', () => {
+    const film = QUESTIONS.filter((x) => x.category === 'filme')
+    expect(film).toHaveLength(30)
+    for (const d of ['easy', 'medium', 'hard'] as const) expect(film.filter((x) => x.difficulty === d)).toHaveLength(10)
+    for (const x of film) expect(x.options.some((o) => o.id === x.correctOptionId)).toBe(true)
   })
 })

@@ -1,4 +1,4 @@
-import Character from '../../art/Character'
+import CharacterArt from '../../art/CharacterArt'
 import MagicSymbol, { type SymbolId } from '../../art/Symbol'
 import { characterById } from '../../data/characters'
 import { NOTES } from '../../data/notes'
@@ -136,7 +136,7 @@ export default function ClueArt({ id, size = 80 }: { id: string; size?: number }
   if (!info) return null
   if (info.kind === 'character') {
     const ch = characterById(id)!
-    return <Character look={ch.look} crop="bust" aura={false} size={size} title={ch.name} />
+    return <CharacterArt character={ch} crop="bust" aura={false} size={size} title={ch.name} />
   }
   if (info.kind === 'symbol') return <MagicSymbol id={id as SymbolId} size={size} />
   const body =

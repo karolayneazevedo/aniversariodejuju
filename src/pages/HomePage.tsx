@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Logo from '../art/Logo'
-import Character from '../art/Character'
+import CharacterArt from '../art/CharacterArt'
 import SoundToggle from '../components/SoundToggle'
 import Modal from '../components/Modal'
 import { characterById } from '../data/characters'
@@ -37,7 +37,7 @@ export default function HomePage() {
           const c = characterById(id)!
           return (
             <div key={id} className={`home__hero home__hero--${i}`}>
-              <Character look={c.look} size={190} title={c.name} className="float" />
+              <CharacterArt character={c} size={190} title={c.name} className="float" />
             </div>
           )
         })}

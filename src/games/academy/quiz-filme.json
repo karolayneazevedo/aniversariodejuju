@@ -1,0 +1,880 @@
+{
+  "titulo": "Guerreiras do K-Pop — Quiz do Filme",
+  "versao": "1.0",
+  "idioma": "pt-BR",
+  "descricao": "Banco de 30 perguntas sobre personagens, grupos, história, músicas, armas, poderes e temas do filme. Dividido em três níveis de dificuldade.",
+  "configuracao": {
+    "perguntas_por_nivel": 10,
+    "tipo": "multipla_escolha",
+    "embaralhar_opcoes": true,
+    "mostrar_explicacao_apos_resposta": true,
+    "pontuacao_por_nivel": {
+      "facil": 10,
+      "medio": 20,
+      "dificil": 30
+    }
+  },
+  "niveis": {
+    "facil": [
+      {
+        "id": "facil_01",
+        "nivel": "facil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Quais são as três integrantes do grupo HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Rumi, Mira e Zoey"
+          },
+          {
+            "id": "B",
+            "texto": "Rumi, Celine e Zoey"
+          },
+          {
+            "id": "C",
+            "texto": "Mira, Zoey e Jinu"
+          },
+          {
+            "id": "D",
+            "texto": "Rumi, Bobby e Mira"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "HUNTR/X é formado por Rumi, Mira e Zoey.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_02",
+        "nivel": "facil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é o nome da líder do HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Zoey"
+          },
+          {
+            "id": "B",
+            "texto": "Mira"
+          },
+          {
+            "id": "C",
+            "texto": "Rumi"
+          },
+          {
+            "id": "D",
+            "texto": "Celine"
+          }
+        ],
+        "respostaCorreta": "C",
+        "explicacao": "Rumi é a líder e vocalista principal do trio.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_03",
+        "nivel": "facil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a identidade secreta das integrantes do HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Detetives"
+          },
+          {
+            "id": "B",
+            "texto": "Caçadoras de demônios"
+          },
+          {
+            "id": "C",
+            "texto": "Princesas"
+          },
+          {
+            "id": "D",
+            "texto": "Cientistas"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Elas são estrelas do K-pop e, secretamente, caçadoras de demônios.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_04",
+        "nivel": "facil",
+        "categoria": "Grupos",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é o nome da boy band rival do HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Golden Stars"
+          },
+          {
+            "id": "B",
+            "texto": "Saja Boys"
+          },
+          {
+            "id": "C",
+            "texto": "Moonlight"
+          },
+          {
+            "id": "D",
+            "texto": "Hunters 5"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Os Saja Boys são a boy band rival e escondem sua natureza demoníaca.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_05",
+        "nivel": "facil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual integrante do HUNTR/X é a rapper do grupo?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Mira"
+          },
+          {
+            "id": "B",
+            "texto": "Rumi"
+          },
+          {
+            "id": "C",
+            "texto": "Zoey"
+          },
+          {
+            "id": "D",
+            "texto": "Celine"
+          }
+        ],
+        "respostaCorreta": "C",
+        "explicacao": "Zoey é a rapper e a integrante mais nova do trio.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_06",
+        "nivel": "facil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Quem é o empresário do HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Bobby"
+          },
+          {
+            "id": "B",
+            "texto": "Jinu"
+          },
+          {
+            "id": "C",
+            "texto": "Gwi-Ma"
+          },
+          {
+            "id": "D",
+            "texto": "Mystery"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Bobby é o empresário que acompanha a carreira do grupo.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_07",
+        "nivel": "facil",
+        "categoria": "Música",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual música expressa o sonho das garotas de alcançar o Honmoon dourado?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Soda Pop"
+          },
+          {
+            "id": "B",
+            "texto": "Golden"
+          },
+          {
+            "id": "C",
+            "texto": "Free"
+          },
+          {
+            "id": "D",
+            "texto": "Takedown"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Golden apresenta o desejo de alcançar o Honmoon dourado.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_08",
+        "nivel": "facil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "O que as integrantes tentam proteger?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Um castelo"
+          },
+          {
+            "id": "B",
+            "texto": "Seus fãs e o mundo"
+          },
+          {
+            "id": "C",
+            "texto": "Um campeonato de dança"
+          },
+          {
+            "id": "D",
+            "texto": "Uma escola de música"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Elas combatem ameaças sobrenaturais para proteger seus fãs e o mundo.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_09",
+        "nivel": "facil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Quem é Jinu?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "O líder dos Saja Boys"
+          },
+          {
+            "id": "B",
+            "texto": "O empresário do HUNTR/X"
+          },
+          {
+            "id": "C",
+            "texto": "O pai de Rumi"
+          },
+          {
+            "id": "D",
+            "texto": "Um fã do grupo"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Jinu lidera os Saja Boys.",
+        "pontos": 10
+      },
+      {
+        "id": "facil_10",
+        "nivel": "facil",
+        "categoria": "Universo",
+        "tipo": "multipla_escolha",
+        "pergunta": "Como é chamado o escudo mágico que protege o mundo dos demônios?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Honmoon"
+          },
+          {
+            "id": "B",
+            "texto": "HUNTR/X"
+          },
+          {
+            "id": "C",
+            "texto": "Saja"
+          },
+          {
+            "id": "D",
+            "texto": "Golden Mic"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "O Honmoon é a barreira mágica que protege o mundo humano da ameaça demoníaca.",
+        "pontos": 10
+      }
+    ],
+    "medio": [
+      {
+        "id": "medio_01",
+        "nivel": "medio",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a posição de Mira no HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Rapper principal"
+          },
+          {
+            "id": "B",
+            "texto": "Dançarina principal e coreógrafa"
+          },
+          {
+            "id": "C",
+            "texto": "Empresária"
+          },
+          {
+            "id": "D",
+            "texto": "Vocalista dos Saja Boys"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Mira é a dançarina principal e também participa da criação das coreografias.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_02",
+        "nivel": "medio",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a arma característica de Zoey?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Uma espada longa"
+          },
+          {
+            "id": "B",
+            "texto": "Facas mágicas de arremesso"
+          },
+          {
+            "id": "C",
+            "texto": "Um arco de luz"
+          },
+          {
+            "id": "D",
+            "texto": "Um microfone encantado"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Zoey usa facas mágicas de arremesso, chamadas shin-kal.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_03",
+        "nivel": "medio",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual arma é associada a Rumi?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Uma espada"
+          },
+          {
+            "id": "B",
+            "texto": "Um leque"
+          },
+          {
+            "id": "C",
+            "texto": "Um arco"
+          },
+          {
+            "id": "D",
+            "texto": "Uma lança"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Rumi usa uma espada, conhecida como saingeom.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_04",
+        "nivel": "medio",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Quem treinou Rumi, Mira e Zoey como caçadoras de demônios?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Bobby"
+          },
+          {
+            "id": "B",
+            "texto": "Celine"
+          },
+          {
+            "id": "C",
+            "texto": "Jinu"
+          },
+          {
+            "id": "D",
+            "texto": "Gwi-Ma"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Celine é uma antiga estrela do K-pop e especialista em caça a demônios; ela treinou as garotas.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_05",
+        "nivel": "medio",
+        "categoria": "Vilões",
+        "tipo": "multipla_escolha",
+        "pergunta": "Quem é Gwi-Ma?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "A entidade demoníaca por trás da ameaça"
+          },
+          {
+            "id": "B",
+            "texto": "O coreógrafo do HUNTR/X"
+          },
+          {
+            "id": "C",
+            "texto": "Um dos fãs mais antigos"
+          },
+          {
+            "id": "D",
+            "texto": "O irmão de Jinu"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Gwi-Ma é uma entidade demoníaca poderosa que manipula os acontecimentos para alcançar o mundo humano.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_06",
+        "nivel": "medio",
+        "categoria": "Música",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual música toca na abertura, durante a batalha contra demônios disfarçados de tripulantes?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Golden"
+          },
+          {
+            "id": "B",
+            "texto": "How It's Done"
+          },
+          {
+            "id": "C",
+            "texto": "Free"
+          },
+          {
+            "id": "D",
+            "texto": "What It Sounds Like"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "How It's Done acompanha a sequência de abertura, em que as garotas enfrentam demônios.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_07",
+        "nivel": "medio",
+        "categoria": "Música",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a música dos Saja Boys que se torna um grande sucesso entre os fãs?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Soda Pop"
+          },
+          {
+            "id": "B",
+            "texto": "Golden"
+          },
+          {
+            "id": "C",
+            "texto": "How It's Done"
+          },
+          {
+            "id": "D",
+            "texto": "What It Sounds Like"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Soda Pop é uma das canções marcantes dos Saja Boys.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_08",
+        "nivel": "medio",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "Por que os Saja Boys querem conquistar os fãs do HUNTR/X?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Para enfraquecer o Honmoon"
+          },
+          {
+            "id": "B",
+            "texto": "Para ganhar um prêmio de dança"
+          },
+          {
+            "id": "C",
+            "texto": "Para contratar as integrantes"
+          },
+          {
+            "id": "D",
+            "texto": "Para encontrar um empresário"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Ao roubar os fãs, os Saja Boys enfraquecem o poder do HUNTR/X e a barreira do Honmoon.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_09",
+        "nivel": "medio",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é o segredo que Rumi tenta esconder das amigas?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Que não sabe cantar"
+          },
+          {
+            "id": "B",
+            "texto": "Que é metade humana e metade demônio"
+          },
+          {
+            "id": "C",
+            "texto": "Que trabalha para os Saja Boys"
+          },
+          {
+            "id": "D",
+            "texto": "Que quer abandonar a música"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Rumi tem herança demoníaca e teme que suas amigas descubram.",
+        "pontos": 20
+      },
+      {
+        "id": "medio_10",
+        "nivel": "medio",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "O que o Honmoon dourado representa?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Que o grupo perdeu a competição"
+          },
+          {
+            "id": "B",
+            "texto": "Que a missão de proteger o mundo da ameaça demoníaca foi cumprida"
+          },
+          {
+            "id": "C",
+            "texto": "Que os Saja Boys venceram"
+          },
+          {
+            "id": "D",
+            "texto": "Que a turnê começou"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "O Honmoon dourado simboliza a conclusão da missão de proteger o mundo da ameaça demoníaca.",
+        "pontos": 20
+      }
+    ],
+    "dificil": [
+      {
+        "id": "dificil_01",
+        "nivel": "dificil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a relação de Celine com Rumi?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "É sua irmã biológica"
+          },
+          {
+            "id": "B",
+            "texto": "É sua mãe adotiva, mentora e treinadora"
+          },
+          {
+            "id": "C",
+            "texto": "É apenas sua empresária musical"
+          },
+          {
+            "id": "D",
+            "texto": "É uma integrante dos Saja Boys"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Celine acolheu Rumi e atuou como mãe adotiva, mentora e treinadora.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_02",
+        "nivel": "dificil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "Por que Rumi acredita que precisa completar o Honmoon dourado?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Para apagar suas marcas demoníacas"
+          },
+          {
+            "id": "B",
+            "texto": "Para se tornar empresária"
+          },
+          {
+            "id": "C",
+            "texto": "Para vencer um concurso musical"
+          },
+          {
+            "id": "D",
+            "texto": "Para recuperar um instrumento"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Rumi acredita que, quando o Honmoon ficar dourado, suas marcas demoníacas desaparecerão.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_03",
+        "nivel": "dificil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "O que a história revela sobre a origem de Rumi?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Sua mãe era uma caçadora de demônios e seu pai era um demônio"
+          },
+          {
+            "id": "B",
+            "texto": "Seus pais eram integrantes dos Saja Boys"
+          },
+          {
+            "id": "C",
+            "texto": "Ela foi criada por Gwi-Ma"
+          },
+          {
+            "id": "D",
+            "texto": "Ela nasceu no mundo dos demônios"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "A mãe de Rumi era uma idol e caçadora de demônios; seu pai era um demônio.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_04",
+        "nivel": "dificil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "O que Jinu faz no desfecho para ajudar Rumi?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Entrega sua alma a Rumi"
+          },
+          {
+            "id": "B",
+            "texto": "Destrói a espada de Rumi"
+          },
+          {
+            "id": "C",
+            "texto": "Assume o lugar de Bobby"
+          },
+          {
+            "id": "D",
+            "texto": "Abandona os Saja Boys antes da batalha"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "No desfecho, Jinu devolve sua alma e a entrega a Rumi.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_05",
+        "nivel": "dificil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual mudança interna é essencial para a jornada de Rumi?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Aceitar sua identidade em vez de esconder sua natureza"
+          },
+          {
+            "id": "B",
+            "texto": "Desistir de cantar para sempre"
+          },
+          {
+            "id": "C",
+            "texto": "Tornar-se líder dos Saja Boys"
+          },
+          {
+            "id": "D",
+            "texto": "Esquecer suas amigas"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Rumi aprende a aceitar todas as partes de si mesma e deixa de esconder sua herança demoníaca.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_06",
+        "nivel": "dificil",
+        "categoria": "Música",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual canção acompanha o confronto final e a decisão de Rumi de aceitar sua identidade?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Soda Pop"
+          },
+          {
+            "id": "B",
+            "texto": "Golden"
+          },
+          {
+            "id": "C",
+            "texto": "What It Sounds Like"
+          },
+          {
+            "id": "D",
+            "texto": "How It's Done"
+          }
+        ],
+        "respostaCorreta": "C",
+        "explicacao": "What It Sounds Like acompanha o clímax musical e a jornada de autoaceitação de Rumi.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_07",
+        "nivel": "dificil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é uma característica importante do arco de Zoey ao longo do filme?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Deixar de se importar com as amigas"
+          },
+          {
+            "id": "B",
+            "texto": "Ganhar confiança e compreender melhor seu próprio valor"
+          },
+          {
+            "id": "C",
+            "texto": "Abandonar o rap e virar empresária"
+          },
+          {
+            "id": "D",
+            "texto": "Passar para o grupo rival"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Zoey amadurece, deixa de tentar agradar a todos o tempo inteiro e se torna mais segura de si.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_08",
+        "nivel": "dificil",
+        "categoria": "Personagens",
+        "tipo": "multipla_escolha",
+        "pergunta": "Como Mira costuma agir em relação à confiança e à amizade?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Confia imediatamente em qualquer pessoa"
+          },
+          {
+            "id": "B",
+            "texto": "É desconfiada no início, mas muito leal quando confia"
+          },
+          {
+            "id": "C",
+            "texto": "Evita criar laços com Rumi e Zoey"
+          },
+          {
+            "id": "D",
+            "texto": "Prefere trabalhar sempre sozinha"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "Mira é cética e demora a confiar, mas é profundamente leal às pessoas próximas.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_09",
+        "nivel": "dificil",
+        "categoria": "História",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual é a estratégia de Gwi-Ma para alcançar o mundo humano?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "Usar Jinu e os Saja Boys para enfraquecer o Honmoon"
+          },
+          {
+            "id": "B",
+            "texto": "Convencer Bobby a cancelar a turnê"
+          },
+          {
+            "id": "C",
+            "texto": "Roubar a espada de Mira"
+          },
+          {
+            "id": "D",
+            "texto": "Transformar Celine em cantora"
+          }
+        ],
+        "respostaCorreta": "A",
+        "explicacao": "Gwi-Ma usa Jinu como agente no mundo humano e busca enfraquecer a barreira protetora.",
+        "pontos": 30
+      },
+      {
+        "id": "dificil_10",
+        "nivel": "dificil",
+        "categoria": "Temas",
+        "tipo": "multipla_escolha",
+        "pergunta": "Qual ideia melhor resume uma das mensagens centrais do final do filme?",
+        "opcoes": [
+          {
+            "id": "A",
+            "texto": "É preciso esconder tudo o que nos torna diferentes"
+          },
+          {
+            "id": "B",
+            "texto": "A autoaceitação pode transformar aquilo que parecia uma fraqueza em força"
+          },
+          {
+            "id": "C",
+            "texto": "A fama é mais importante que a amizade"
+          },
+          {
+            "id": "D",
+            "texto": "Só pessoas perfeitas podem ser heroínas"
+          }
+        ],
+        "respostaCorreta": "B",
+        "explicacao": "O final valoriza autoaceitação, amizade e a possibilidade de fazer o bem sem negar quem se é.",
+        "pontos": 30
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Netflix Tudum — Guerreiras do K-Pop: elenco e personagens",
+      "url": "https://www.netflix.com/tudum/pt-br/artigos/guerreiras-do-k-pop-elenco-e-personagens"
+    },
+    {
+      "titulo": "Netflix Tudum — Guerreiras do K-Pop: enredo e Honmoon",
+      "url": "https://www.netflix.com/tudum/pt-br/artigos/guerreiras-do-k-pop-data-de-estreia-elenco-novidades"
+    },
+    {
+      "titulo": "Netflix Tudum — trilha sonora do filme",
+      "url": "https://www.netflix.com/tudum/articles/kpop-demon-hunters-soundtrack"
+    }
+  ],
+  "observacao": "Perguntas com spoilers da história, inclusive do desfecho. A ordem das opções pode ser embaralhada no jogo, mas a respostaCorreta deve acompanhar o ID da opção."
+}

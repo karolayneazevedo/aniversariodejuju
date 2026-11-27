@@ -7,13 +7,21 @@ import { cardArt } from '../../art/assets'
 import { play } from '../../systems/audio/audio'
 import { createGame, flip, hideOpen, isComplete, isResolving, scoreFor, starsFor } from './engine'
 
-// Pares possíveis: 9 personagens + 10 símbolos mágicos (todos vetoriais, substituíveis pela arte final).
-const PAIR_IDS = [...CHARACTERS.map((c) => c.id), ...(Object.keys(SYMBOLS) as SymbolId[])]
+// Cartas especiais (grupos e duplas): só entram no jogo se a arte existir em src/assets/cards/<id>.webp.
+const SPECIAL: Record<string, string> = { 'rumi-jinu': 'Rumi & Jinu', 'trio-lamen': 'Lámen da PRISMA', eclipse: 'ECLIPSE', gato: 'Gatinho Azul', varinha: 'Varinha Mágica', fone: 'Fone de Ouvido', player: 'Player de Música', 'rumi-guerreira': 'Rumi Guerreira' }
+// Pares possíveis: 9 personagens + 10 símbolos mágicos (vetoriais, substituíveis pela arte final) + especiais com arte.
+const PAIR_IDS = [
+  ...CHARACTERS.map((c) => c.id),
+  ...(Object.keys(SYMBOLS) as SymbolId[]),
+  ...Object.keys(SPECIAL).filter((id) => cardArt(id)),
+]
 const COLUMNS: Record<number, number> = { 6: 3, 8: 4, 12: 4, 15: 5 }
 const MISMATCH_DELAY = 850
 const BACK = cardArt('back')
+// cartas com arte final sempre entram na partida
+const WITH_ART = PAIR_IDS.filter((id) => cardArt(id))
 
-const labelOf = (pairId: string) => characterById(pairId)?.name ?? SYMBOLS[pairId as SymbolId]?.label ?? pairId
+const labelOf = (pairId: string) => characterById(pairId)?.name ?? SPECIAL[pairId] ?? SYMBOLS[pairId as SymbolId]?.label ?? pairId
 
 function Face({ pairId }: { pairId: string }) {
   const art = cardArt(pairId)
@@ -31,7 +39,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
  */
 export default function MemoryGame({ difficulty, onFinish }: GameProps) {
   const pairs = Number(difficulty) || 6
-  const [state, setState] = useState(() => createGame(pairs, PAIR_IDS))
+  const [state, setState] = useState(() => createGame(pairs, PAIR_IDS, Math.random, WITH_ART))
   const [seconds, setSeconds] = useState(0)
   const [paused, setPaused] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -89,7 +97,7 @@ export default function MemoryGame({ difficulty, onFinish }: GameProps) {
   const restart = useCallback(() => {
     play('tap')
     finished.current = false
-    setState(createGame(pairs, PAIR_IDS))
+    setState(createGame(pairs, PAIR_IDS, Math.random, WITH_ART))
     setSeconds(0)
     setPaused(false)
   }, [pairs])

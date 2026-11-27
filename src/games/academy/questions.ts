@@ -3,12 +3,15 @@
 // Perguntas sobre personagens e poderes são geradas a partir de src/data/characters.ts (fonte única).
 import type { SymbolId } from '../../art/Symbol'
 import { CHARACTERS, GROUPS, type CharacterData } from '../../data/characters'
+// Perguntas sobre o filme (geradas no ChatGPT; nomes originais do filme mantidos por escolha da Karol)
+import filme from './quiz-filme.json'
 
 export type QuizDifficulty = 'easy' | 'medium' | 'hard'
 
-export type QuizCategory = 'musica' | 'personagens' | 'poderes' | 'curiosidades' | 'observacao' | 'logica' | 'gerais'
+export type QuizCategory = 'filme' | 'musica' | 'personagens' | 'poderes' | 'curiosidades' | 'observacao' | 'logica' | 'gerais'
 
 export const CATEGORY_LABELS: Record<QuizCategory, { label: string; icon: string }> = {
+  filme: { label: 'O filme', icon: '🎬' },
   musica: { label: 'Música e ritmo', icon: '🎵' },
   personagens: { label: 'Personagens', icon: '🌟' },
   poderes: { label: 'Poderes mágicos', icon: '✨' },
@@ -207,6 +210,35 @@ const HARD: Question[] = [
   q('h26', 'hard', 'gerais', 'Quantas horas tem um dia inteiro?', ['24', '12', '60', '100'], 'Um dia, com a noite junto, tem 24 horas.', { hint: 'É o dobro de 12.' }),
 ]
 
-export const QUESTIONS: Question[] = [...EASY, ...MEDIUM, ...HARD, ...generated()]
+// ───────── Perguntas do filme (src/games/academy/quiz-filme.json) ─────────
+
+const FILM_LEVEL: Record<string, QuizDifficulty> = { facil: 'easy', medio: 'medium', dificil: 'hard' }
+
+interface FilmQuestion {
+  id: string
+  nivel: string
+  pergunta: string
+  opcoes: { id: string; texto: string }[]
+  respostaCorreta: string
+  explicacao: string
+}
+
+function fromFilm(x: FilmQuestion): Question {
+  const difficulty = FILM_LEVEL[x.nivel]
+  if (!difficulty) throw new Error(`quiz-filme.json: nível desconhecido em ${x.id}`)
+  return {
+    id: `filme-${x.id}`,
+    difficulty,
+    category: 'filme',
+    prompt: x.pergunta,
+    options: x.opcoes.map((o) => ({ id: o.id.toLowerCase(), text: o.texto })),
+    correctOptionId: x.respostaCorreta.toLowerCase(),
+    explanation: x.explicacao,
+  }
+}
+
+const FILM: Question[] = Object.values(filme.niveis as Record<string, FilmQuestion[]>).flat().map(fromFilm)
+
+export const QUESTIONS: Question[] = [...EASY, ...MEDIUM, ...HARD, ...generated(), ...FILM]
 
 export const questionsFor = (difficulty: QuizDifficulty) => QUESTIONS.filter((x) => x.difficulty === difficulty)

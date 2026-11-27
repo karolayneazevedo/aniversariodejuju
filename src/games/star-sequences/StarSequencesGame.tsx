@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { GameProps, GameResult, RecordEntry } from '../../types'
-import Character from '../../art/Character'
+import CharacterArt from '../../art/CharacterArt'
 import { characterById } from '../../data/characters'
 import { play, playPitch } from '../../systems/audio/audio'
 import { useProgress } from '../../systems/progression/store'
@@ -63,7 +63,7 @@ function Setup({ options, onChange, onStart }: { options: Options; onChange: (o:
 
   return (
     <div className="panel seq-setup">
-      {guide && <Character look={guide.look} crop="bust" size={96} title={guide.name} />}
+      {guide && <CharacterArt character={guide} crop="bust" size={96} title={guide.name} />}
       <p className="seq-lead">
         <strong>Palco das Estrelas</strong><br />
         A ECLIPSE quer roubar a Nota da Memória! Repita as luzes e mantenha o Véu de Luz brilhando.

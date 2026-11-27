@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameProps } from '../../types'
-import Character from '../../art/Character'
+import CharacterArt from '../../art/CharacterArt'
 import { CHARACTERS, characterById } from '../../data/characters'
 import { play, playPitch } from '../../systems/audio/audio'
 import {
@@ -194,7 +194,7 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
                 className={`dance-castbtn ${dancerId === c.id ? 'dance-castbtn--on' : ''}`}
                 onClick={() => { play('tap'); setDancerId(c.id) }}
               >
-                <Character look={c.look} crop="bust" aura={false} size={40} />
+                <CharacterArt character={c} crop="bust" aura={false} size={40} />
                 <span>{c.name}</span>
               </button>
             ))}
@@ -269,7 +269,7 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
         <span className="dance-stage__name">{cfg.icon} {cfg.label}{game.slow ? ' · 🐢' : ''}</span>
         <div className="dance-dancer">
           <span key={pose?.n ?? 0} className={`dance-body ${pose ? `dance-pose--${pose.move}` : ''}`}>
-            <Character look={dancer.look} crop="full" size={104} title={`${dancer.name} dançando`} />
+            <CharacterArt character={dancer} crop="full" size={104} title={`${dancer.name} dançando`} />
           </span>
         </div>
         <p className="dance-poselabel" aria-hidden="true">{poseMove ? `${poseMove.icon} ${poseMove.label}` : ' '}</p>

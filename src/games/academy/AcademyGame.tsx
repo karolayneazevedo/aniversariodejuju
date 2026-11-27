@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GameProps } from '../../types'
-import Character from '../../art/Character'
+import CharacterArt from '../../art/CharacterArt'
 import MagicSymbol from '../../art/Symbol'
 import { characterById } from '../../data/characters'
 import { play } from '../../systems/audio/audio'
@@ -19,7 +19,7 @@ function Illustration({ image }: { image: QuizImage }) {
   if (image.kind === 'symbol') return <MagicSymbol id={image.id} size={110} />
   const ch = characterById(image.id)
   // sem nome no rótulo: a pergunta pode ser justamente "quem é?"
-  return ch ? <Character look={ch.look} crop="bust" size={120} title="Personagem da pergunta" /> : null
+  return ch ? <CharacterArt character={ch} crop="bust" size={120} title="Personagem da pergunta" /> : null
 }
 
 export default function AcademyGame({ difficulty, onFinish }: GameProps) {
@@ -133,7 +133,7 @@ export default function AcademyGame({ difficulty, onFinish }: GameProps) {
 
         {answered && (
           <div className={`acad-feedback ${gotIt ? 'acad-feedback--ok' : 'acad-feedback--try'}`} role="status" aria-live="polite">
-            <Character look={HOST.look} crop="bust" size={64} aura={false} title={HOST.name} />
+            <CharacterArt character={HOST} crop="bust" size={64} aura={false} title={HOST.name} />
             <div className="acad-feedback__body">
               <p className="acad-feedback__title">
                 {gotIt ? `✓ ${CHEERS[state.index % CHEERS.length]} +${lastPoints}` : '✗ Quase! Tudo bem errar.'}

@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom'
+import { backgroundArt } from './assets'
 // Fundo da Cidade Musical: céu estrelado, aurora e silhueta de prédios com janelas neon.
 const BUILDINGS: [number, number, number][] = [
   [0, 120, 70], [64, 180, 60], [118, 140, 80], [192, 220, 54], [240, 160, 90],
@@ -6,6 +8,23 @@ const BUILDINGS: [number, number, number][] = [
 ]
 
 export default function Scenery() {
+  // fundo ilustrado do jogo aberto (src/assets/backgrounds/<slug>.webp), se existir
+  const { pathname } = useLocation()
+  const slug = pathname.match(/^\/jogos\/([^/]+)/)?.[1]
+  const photo = slug ? backgroundArt(slug) : undefined
+  if (photo) {
+    return (
+      <div className="scenery scenery--photo" aria-hidden="true">
+        <img
+          className="scenery__photo"
+          src={photo}
+          alt=""
+          // imagem pequena: desfoca de leve (efeito de luzes) em vez de ficar pixelada esticada
+          onLoad={(e) => e.currentTarget.classList.toggle('scenery__photo--soft', e.currentTarget.naturalWidth < 1200)}
+        />
+      </div>
+    )
+  }
   return (
     <div className="scenery" aria-hidden="true">
       <div className="scenery__stars" />

@@ -17,9 +17,12 @@ export const MEMORY_CONFIG = {
 export interface MemoryCard { id: number; pairId: string; matched: boolean }
 export interface MemoryState { cards: MemoryCard[]; open: number[]; attempts: number; misses: number; matches: number; pairs: number }
 
-export function createGame(pairs: number, pairIds: readonly string[], rng: Rng = Math.random): MemoryState {
+/** `preferred`: pares que entram primeiro (ex.: os que já têm arte final); o resto completa por sorteio. */
+export function createGame(pairs: number, pairIds: readonly string[], rng: Rng = Math.random, preferred: readonly string[] = []): MemoryState {
   if (pairIds.length < pairs) throw new Error(`faltam pares: ${pairIds.length} < ${pairs}`)
-  const chosen = shuffle(pairIds, rng).slice(0, pairs)
+  const first = shuffle(pairIds.filter((id) => preferred.includes(id)), rng)
+  const rest = shuffle(pairIds.filter((id) => !preferred.includes(id)), rng)
+  const chosen = [...first, ...rest].slice(0, pairs)
   const cards = shuffle([...chosen, ...chosen], rng).map((pairId, id) => ({ id, pairId, matched: false }))
   return { cards, open: [], attempts: 0, misses: 0, matches: 0, pairs }
 }
