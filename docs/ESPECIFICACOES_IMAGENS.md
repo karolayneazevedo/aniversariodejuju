@@ -16,7 +16,7 @@ Na coluna **Fundo**: **transparente** = PNG com alpha, sem cenário, só a figur
 
 Prompts: `docs/prompts/PEDIDO_PARA_GPT_CARTAS.md`. No jogo, cada carta vira 600 × 800.
 
-**Chibis de corpo inteiro (fundo branco ou xadrez):** `pnpm art imagensgpt_jogo1/cartas/<id>-chibi.jpeg chibi` tira o fundo e monta a carta sobre o degradê roxo. Use `--buracos` só se sobrar branco preso entre braço e corpo, e nunca em personagem com roupa branca. Use `--adesivo` em desenhos de traço escuro, que somem no roxo: ele põe uma borda branca em volta. Cartas de dupla ou grupo precisam de um nome na lista `SPECIAL` de `src/games/memory/MemoryGame.tsx`.
+**Chibis de corpo inteiro (fundo branco ou xadrez):** `pnpm art imagensgpt_jogo1/cartas/<id>-chibi.jpeg chibi` tira o fundo e monta a carta sobre o degradê roxo. Use `--buracos` só se sobrar branco preso entre braço e corpo, e nunca em personagem com roupa branca. Use `--adesivo` em desenhos de traço escuro, que somem no roxo: ele põe uma borda branca em volta. Use `--escuro` quando o fundo for escuro com brilho em degradê (PNG já transparente dispensa opção). Cartas de dupla ou grupo precisam de um nome na lista `SPECIAL` de `src/games/memory/MemoryGame.tsx`.
 
 ## 2. Personagens: 9 personagens × 3 imagens
 | O quê | Tamanho mínimo | Proporção | Fundo | Nome |

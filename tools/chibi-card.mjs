@@ -7,6 +7,8 @@
  * 2. Se o fundo for xadrez: também apaga áreas de xadrez presas entre as figuras e restos soltos.
  * 3. Opcional `holes`: apaga áreas brancas fechadas grandes (ex.: vão entre braço e rosto).
  *    Não use em personagens com roupa branca: a roupa seria apagada.
+ * Opcional `dark` (--escuro): fundo ESCURO com brilho em degradê. Escorre das bordas enquanto a cor
+ *    muda suavemente (≤ DARK_STEP por pixel): o fundo e o halo são lisos, a personagem tem contorno.
  * 4. Opcional `sticker`: borda branca de adesivo em volta (para desenhos de traço escuro).
  * 5. Centraliza a figura sobre o degradê roxo com brilhos usado em todas as cartas.
  */
@@ -14,6 +16,8 @@ import sharp from 'sharp'
 
 const CARD_W = 600
 const CARD_H = 800
+/** passo máximo de cor entre vizinhos no modo escuro (5+ já come mechas de cabelo escuro) */
+const DARK_STEP = 3
 
 /** Percorre o componente conectado (4 vizinhos) que começa em `start` e satisfaz `inside`. */
 function component(start, W, H, inside, visited) {
@@ -43,14 +47,15 @@ async function alreadyTransparent(input) {
 }
 
 /** Figura recortada (PNG transparente e aparado) + tipo de fundo encontrado. */
-export async function cutFigure(input, { holes = false, checker = false } = {}) {
+export async function cutFigure(input, { holes = false, checker = false, dark = false } = {}) {
   if (await alreadyTransparent(input)) return { figure: await sharp(input).trim().png().toBuffer(), fundo: 'transparente' }
+  if (dark) return { figure: await removeDarkBackground(input), fundo: 'escuro' }
   const cut = await removeBackground(input, holes, checker)
   return { figure: cut.png, fundo: cut.checker ? 'xadrez' : 'branco' }
 }
 
-export async function chibiCard(input, out, { holes = false, sticker = false, checker = false, cutoutOut } = {}) {
-  const { figure, fundo } = await cutFigure(input, { holes, checker })
+export async function chibiCard(input, out, { holes = false, sticker = false, checker = false, dark = false, cutoutOut } = {}) {
+  const { figure, fundo } = await cutFigure(input, { holes, checker, dark })
   const wide = await placeOnCard(figure, out, sticker)
   // recorte transparente do personagem, usado fora da Memória (páginas e outros jogos)
   if (cutoutOut) await sharp(figure).resize({ height: 900, withoutEnlargement: true }).webp({ quality: 85 }).toFile(cutoutOut)
@@ -108,6 +113,38 @@ async function removeBackground(input, holes, forceChecker = false) {
   const alpha = await sharp(rgba, raw).extractChannel(3).blur(1.2).raw().toBuffer() // borda suave
   for (let p = 0; p < N; p++) rgba[p * 4 + 3] = alpha[p]
   return { png: await sharp(rgba, raw).trim().png().toBuffer(), checker }
+}
+
+/** Fundo escuro com brilho: flood fill das bordas por pixels de cor parecida com o vizinho. */
+async function removeDarkBackground(input) {
+  const { data, info } = await sharp(input).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width: W, height: H } = info
+  const N = W * H
+  const diff = (a, b) => Math.max(Math.abs(data[a * 3] - data[b * 3]), Math.abs(data[a * 3 + 1] - data[b * 3 + 1]), Math.abs(data[a * 3 + 2] - data[b * 3 + 2]))
+  const bg = new Uint8Array(N)
+  const stack = []
+  for (let x = 0; x < W; x++) stack.push(x, (H - 1) * W + x)
+  for (let y = 0; y < H; y++) stack.push(y * W, y * W + W - 1)
+  for (const s of stack) bg[s] = 1
+  while (stack.length) {
+    const p = stack.pop()
+    const x = p % W
+    const y = (p / W) | 0
+    for (const q of [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, y > 0 ? p - W : -1, y < H - 1 ? p + W : -1]) {
+      if (q >= 0 && !bg[q] && diff(p, q) <= DARK_STEP) { bg[q] = 1; stack.push(q) }
+    }
+  }
+  const rgba = Buffer.alloc(N * 4)
+  for (let p = 0; p < N; p++) {
+    rgba[p * 4] = data[p * 3]
+    rgba[p * 4 + 1] = data[p * 3 + 1]
+    rgba[p * 4 + 2] = data[p * 3 + 2]
+    rgba[p * 4 + 3] = bg[p] ? 0 : 255
+  }
+  const raw = { raw: { width: W, height: H, channels: 4 } }
+  const alpha = await sharp(rgba, raw).extractChannel(3).blur(1.2).raw().toBuffer()
+  for (let p = 0; p < N; p++) rgba[p * 4 + 3] = alpha[p]
+  return sharp(rgba, raw).trim().png().toBuffer()
 }
 
 /** Borda branca de adesivo em volta da figura: destaca traços escuros sobre o fundo roxo. */

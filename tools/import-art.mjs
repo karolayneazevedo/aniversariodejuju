@@ -23,6 +23,7 @@
  *                 Opção --buracos: também apaga áreas brancas fechadas (vão entre braço e rosto).
  *                 Não use --buracos se a roupa tiver partes brancas.
  *                 Opção --xadrez: força o modo xadrez quando o xadrez do fundo é fraco e não é detectado.
+ *                 Opção --escuro: fundo escuro com brilho em degradê (em vez de branco/xadrez).
  *                 Opção --adesivo: borda branca em volta (desenhos com traço escuro que somem no roxo).
  *
  * Com uma PASTA, cada arquivo vira <nome-do-arquivo-sem-extensão>.webp (os nomes devem ser os ids do jogo,
@@ -72,6 +73,7 @@ const args = process.argv.slice(2)
 const holes = args.includes('--buracos')
 const sticker = args.includes('--adesivo')
 const checker = args.includes('--xadrez')
+const dark = args.includes('--escuro')
 const [input, type, name] = args.filter((a) => !a.startsWith('--'))
 const SPEC = {
   card: { dir: 'src/assets/cards', apply: (s) => s.resize(600, 800, { fit: 'cover', position: 'attention' }) },
@@ -84,7 +86,7 @@ const SPEC = {
   title: { dir: 'src/assets/titles' },
 }
 if (!input || !SPEC[type]) {
-  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi|icon|title> [nome] [--buracos] [--adesivo] [--xadrez]')
+  console.error('uso: pnpm art <arquivo-ou-pasta> <card|character|background|element|creature|chibi|icon|title> [nome] [--buracos] [--adesivo] [--xadrez] [--escuro]')
   process.exit(1)
 }
 // Cartas numeradas (01.png … 20.png) do pedido ao GPT → ids usados pelo jogo
@@ -109,13 +111,13 @@ for (const file of files) {
   const out = join(SPEC[type].dir, `${files.length === 1 && name ? name : slug(file)}.webp`)
   if (type === 'creature') {
     // criatura: tira fundo branco/xadrez (ou usa a transparência) e cabe em 768×768
-    const { figure, fundo } = await cutFigure(file, { holes, checker })
+    const { figure, fundo } = await cutFigure(file, { holes, checker, dark })
     await sharp(figure).resize(768, 768, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toFile(out)
     console.log(`✓ ${basename(file)} → ${out} (fundo ${fundo})`)
     continue
   }
   if (type === 'title') {
-    const { figure, fundo } = await cutFigure(file, { holes, checker })
+    const { figure, fundo } = await cutFigure(file, { holes, checker, dark })
     await sharp(figure).resize({ width: 1000, withoutEnlargement: true }).webp({ quality: 85 }).toFile(out)
     console.log(`✓ ${basename(file)} → ${out} (fundo ${fundo})`)
     continue
@@ -130,7 +132,7 @@ for (const file of files) {
     const id = basename(out, '.webp')
     const cutoutOut = CHARACTER_IDS.includes(id) ? join('src/assets/characters', `${id}.webp`) : undefined
     if (cutoutOut) await mkdir('src/assets/characters', { recursive: true })
-    const { fundo, wide } = await chibiCard(file, out, { holes, sticker, checker, cutoutOut })
+    const { fundo, wide } = await chibiCard(file, out, { holes, sticker, checker, dark, cutoutOut })
     console.log(`✓ ${basename(file)} → ${out}${cutoutOut ? ` + ${cutoutOut}` : ''} (fundo ${fundo}${wide ? ', grupo' : ''})`)
     continue
   }
