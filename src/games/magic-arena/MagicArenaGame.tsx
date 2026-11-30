@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { GameProps } from '../../types'
 import CharacterArt from '../../art/CharacterArt'
+import { backgroundArt } from '../../art/assets'
 import { characterById } from '../../data/characters'
 import { play, playPitch } from '../../systems/audio/audio'
 import CreatureArt, { type CreatureArtId } from './CreatureArt'
@@ -56,6 +57,17 @@ function Foe({ data, size }: { data: CreatureData; size: number }) {
   const ch = data.characterId ? characterById(data.characterId) : undefined
   if (ch) return <CharacterArt character={ch} crop="full" size={Math.round(size * 0.72)} title={data.name} />
   return <CreatureArt id={data.id as CreatureArtId} size={size} title={data.name} />
+}
+
+/** Cenário ilustrado da trilha (src/assets/backgrounds/arena-<trilha>.webp), se existir. */
+function TrailBackdrop({ trailId }: { trailId: string }) {
+  const art = backgroundArt(`arena-${trailId}`)
+  if (!art) return null
+  return (
+    <div className="arena-backdrop" aria-hidden="true">
+      <img key={art} src={art} alt="" decoding="async" />
+    </div>
+  )
 }
 
 function Bar({ label, icon, value, max, kind }: { label: string; icon: string; value: number; max: number; kind: string }) {
@@ -238,6 +250,7 @@ export default function MagicArenaGame({ onFinish }: GameProps) {
     if (cinematic) return <div className="arena"><ArenaIntro onDone={() => setCinematic(false)} /></div>
     return (
       <div className="arena arena-select">
+        <TrailBackdrop trailId={trailId} />
         <button className="btn btn--link arena-replay" onClick={() => { play('tap'); setCinematic(true) }}>🎬 Ver a abertura</button>
         <h2 className="arena-title">Escolha o portal</h2>
         <div className="arena-portals" role="radiogroup" aria-label="Trilha">
@@ -299,6 +312,7 @@ export default function MagicArenaGame({ onFinish }: GameProps) {
   return (
     <div className={`arena arena--${b.trailId} arena--phase-${b.enemy.phase} ${reaction ? 'arena--danger' : ''}`}
       style={{ ['--foe' as string]: data.color, ['--hc' as string]: heroCh.look.aura }}>
+      <TrailBackdrop trailId={b.trailId} />
       <div className="arena-top">
         <ol className="arena-path" aria-label="Batalhas">
           {b.stages.map((id, i) => (
