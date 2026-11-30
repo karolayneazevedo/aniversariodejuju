@@ -27,7 +27,7 @@ export default function CharacterArt({ character, size = 200, crop = 'full', aur
   } as CSSProperties
   return (
     <span className={`char-art char-art--${crop} ${className}`} style={style} role="img" aria-label={title ?? character.name}>
-      <img src={art} alt="" draggable={false} />
+      <img src={art} alt="" draggable={false} decoding="async" />
     </span>
   )
 }

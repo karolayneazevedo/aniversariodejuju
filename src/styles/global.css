@@ -37,8 +37,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .scenery__aurora {
   position: absolute; inset: -20% -10% auto; height: 70%;
-  background: conic-gradient(from 200deg at 50% 60%, transparent, #ff4fb855, #7b3fe466, #3fd4ff44, transparent 60%);
-  filter: blur(60px); opacity: 0.8;
+  /* degradês já suaves: sem filter blur (o desfoque animado travava celular simples) */
+  background:
+    radial-gradient(ellipse 35% 45% at 30% 55%, #ff4fb840, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 55% 50%, #7b3fe455, transparent 70%),
+    radial-gradient(ellipse 35% 45% at 78% 55%, #3fd4ff33, transparent 70%);
+  opacity: 0.8; will-change: transform;
   animation: aurora 12s ease-in-out infinite alternate;
 }
 .scenery__city { position: absolute; bottom: 0; left: 0; width: 100%; height: 38vh; opacity: 0.9; }
@@ -77,7 +81,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: #4a1a00; box-shadow: 0 6px 0 #b86a00, 0 0 30px #ffd16688;
   animation: pulse 1.8s ease-in-out infinite;
 }
-.btn--ghost { font-size: 1.2rem; padding: 10px 28px; background: #ffffff1a; border: 2px solid #ffffff55; backdrop-filter: blur(6px); }
+.btn--ghost { font-size: 1.2rem; padding: 10px 28px; background: #2a1466cc; border: 2px solid #ffffff55; }
 .btn--back { font-size: 1rem; padding: 8px 18px; background: #ffffff1a; border: 2px solid #ffffff44; }
 .btn:hover { box-shadow: 0 0 24px #ff4fb888; }
 @keyframes pulse { 50% { transform: scale(1.05); } }
@@ -116,14 +120,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card {
   position: relative; border: 2px solid #ffffff33; border-radius: 20px; padding: 10px 8px 12px;
   background: linear-gradient(160deg, #ffffff22, #ffffff08), radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--glow) 40%, transparent), transparent 70%);
-  backdrop-filter: blur(6px); transition: transform 0.2s, box-shadow 0.2s;
+  background-color: #1b0a45d9; transition: transform 0.2s, box-shadow 0.2s;
 }
 .card:hover, .card:focus-visible { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 0 26px var(--glow); outline: none; }
 .card__art svg { width: 100%; height: auto; display: block; }
 .card__name { font-family: 'Fredoka', sans-serif; font-weight: 800; font-size: 1.4rem; line-height: 1; }
 .card__group { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.15em; }
 
-.sheet { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: #0a0322cc; backdrop-filter: blur(4px); animation: enter 0.25s ease-out; }
+.sheet { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: #0a0322e0; animation: enter 0.25s ease-out; }
 .sheet__panel {
   position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px;
   max-width: 640px; width: 100%; padding: 22px; border-radius: 28px;
@@ -364,3 +368,10 @@ textarea.mural-input { resize: vertical; }
 /* Letreiro ilustrado na abertura do jogo (src/assets/titles/<id>.webp) */
 .intro__banner { margin: -8px auto 0; line-height: 0; }
 .intro__banner img { width: min(100%, 460px); height: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .45)); }
+
+/* Modo leve (aparelho fraco, ligado em main.tsx): corta sombras e animações só decorativas */
+.lite .scenery__stars, .lite .scenery__aurora, .lite .portal, .lite .mural-sparkles span { animation: none; }
+.lite .char-art img { filter: none; }
+.lite .scenery__photo--soft { filter: none; transform: none; }
+.lite .logo__kpop { filter: drop-shadow(0 4px 0 #3a0f7a); }
+.lite .intro__img, .lite .intro__banner img, .lite .intro__icon { filter: none; }

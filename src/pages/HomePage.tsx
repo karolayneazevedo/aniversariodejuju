@@ -60,7 +60,7 @@ export default function HomePage() {
     return (
       <section className="screen cover">
         <div className="cover__poster">
-          <img className="cover__img" src={COVER} alt="Ana Julia 8 anos: as idols cantando no palco" draggable={false} />
+          <img className="cover__img" src={COVER} fetchPriority="high" alt="Ana Julia 8 anos: as idols cantando no palco" draggable={false} />
           {HOTSPOTS.map((h) => (
             <button
               key={h.id}

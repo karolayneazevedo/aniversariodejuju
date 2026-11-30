@@ -83,8 +83,15 @@
 .dance-feedback--bad { color: #FF8A5C; }
 .dance-hot { color: var(--gold); box-shadow: 0 0 10px #FFD66B66; }
 .dance-timer { height: 10px; margin: 0 4px 10px; border-radius: 999px; background: #ffffff14; overflow: hidden; }
-.dance-timer__bar { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
-.dance-timer__bar--low { background: #FF8A5C; }
+.dance-timer__bar { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold));
+  transform-origin: left; animation: dance-timer linear forwards; }
+/* encolhe pelo transform (sem refazer o layout) e fica laranja nos últimos 30% */
+@keyframes dance-timer {
+  0% { transform: scaleX(1); }
+  69.9% { background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+  70% { background: #FF8A5C; }
+  100% { transform: scaleX(0); background: #FF8A5C; }
+}
 
 /* ───────── Botões de passo (4×2) ───────── */
 .dance-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

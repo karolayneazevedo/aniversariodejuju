@@ -31,7 +31,8 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
   const [showIdx, setShowIdx] = useState(-1)
   const [pose, setPose] = useState<Pose | null>(null)
   const [flash, setFlash] = useState<Flash | null>(null)
-  const [remaining, setRemaining] = useState(1)
+  // barra de tempo animada só por CSS (antes re-renderizava o jogo 10x por segundo)
+  const [timer, setTimer] = useState<{ ms: number; key: number } | null>(null)
   const [paused, setPaused] = useState(false)
   const [hidden, setHidden] = useState(false)
 
@@ -83,13 +84,12 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
     stepStart.current = performance.now()
     const w = windowMs(game.mode, game.round, game.slow)
     if (w === null) return
-    setRemaining(1)
-    const iv = setInterval(() => setRemaining(Math.max(0, 1 - (performance.now() - stepStart.current) / w)), 100)
+    setTimer((p) => ({ ms: w, key: (p?.key ?? 0) + 1 }))
     const t = setTimeout(() => {
       play('miss')
       setGame((g) => g && timeout(g))
     }, w)
-    return () => { clearInterval(iv); clearTimeout(t) }
+    return () => clearTimeout(t)
   }, [game, halted])
 
   // feedback de rodada → próxima rodada / repetir
@@ -122,7 +122,7 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
     setShowIdx(-1)
     setPose(null)
     setFlash(null)
-    setRemaining(1)
+    setTimer(null)
     setPaused(false)
   }, [])
 
@@ -296,8 +296,8 @@ export default function DanceChallengeGame({ onFinish }: GameProps) {
       <p className={`dance-feedback ${tone ? `dance-feedback--${tone}` : ''}`} aria-live="polite">{feedback}</p>
 
       <div className="dance-timer" aria-hidden="true">
-        {timed && game.phase === 'input' && (
-          <span className={`dance-timer__bar ${remaining < 0.3 ? 'dance-timer__bar--low' : ''}`} style={{ width: `${remaining * 100}%` }} />
+        {timed && game.phase === 'input' && timer && (
+          <span key={timer.key} className="dance-timer__bar" style={{ animationDuration: `${timer.ms}ms` }} />
         )}
       </div>
 

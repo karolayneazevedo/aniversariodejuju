@@ -32,7 +32,7 @@
 .mural-slide__from small { color: #ffffffaa; font-weight: 400; }
 
 .mural-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0;
-  background: #ffffff22; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); }
+  background: #ffffff22; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
 .mural-nav:hover { background: #ffffff44; }
 .mural-nav--prev { left: 10px; }
 .mural-nav--next { right: 10px; }

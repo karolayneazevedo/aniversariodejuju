@@ -145,7 +145,7 @@
 .arena-act--special.is-ready small { color: #fff; }
 
 /* ───────── Janelas ───────── */
-.arena-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #0a0322cc; backdrop-filter: blur(4px); animation: enter 0.3s ease-out both; }
+.arena-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #0a0322e6; animation: enter 0.3s ease-out both; }
 .arena-overlay--delay { animation-delay: 1.3s; }
 .arena-card { width: 100%; max-width: 380px; gap: 8px; }
 .arena-card h2 { font-family: 'Fredoka', sans-serif; margin: 0; font-size: 1.5rem; }
