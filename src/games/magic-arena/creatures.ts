@@ -37,6 +37,18 @@ export interface CreatureData {
   /** número de rodadas considerado "ótimo" para as estrelas */
   par: number
   intro: string
+  /** chefe com fases: ao cair abaixo de `at` (fração da sombra), muda de padrão */
+  phases?: BossPhase[]
+}
+
+export interface BossPhase {
+  at: number
+  title: string
+  text: string
+  pattern: EnemyMove[]
+  power: number
+  /** barreira: ataques rendem menos até o Poder Especial ou um Contra-ataque quebrá-la */
+  barrier?: boolean
 }
 
 export const CREATURES: Record<string, CreatureData> = {
@@ -119,6 +131,12 @@ export const CREATURES: Record<string, CreatureData> = {
     weakness: 'counter', weaknessHint: 'O Rei das Sombras se cansa quando você bloqueia o golpe forte dele: aí ele fica tonto!',
     resist: { attack: 0.9 }, hp: 105, power: 16, pattern: ['attack', 'silence', 'strong', 'guard', 'attack', 'strong', 'heal'], maxHeals: 2,
     difficulty: 4, par: 15, intro: 'O Rei das Sombras surgiu num manto de estrelas apagadas…',
+    phases: [
+      { at: 0.66, title: 'FASE 2: ECLIPSE TOTAL!', text: 'A arena escureceu e os cristais mudaram de cor!',
+        pattern: ['strong', 'attack', 'silence', 'attack', 'guard', 'heal'], power: 17 },
+      { at: 0.33, title: 'FASE 3: PURIFICAÇÃO!', text: 'Uma barreira de sombras protege o Rei: quebre com o Poder Especial ou um Contra-ataque!',
+        pattern: ['attack', 'strong', 'guard', 'attack', 'drain'], power: 17, barrier: true },
+    ],
   },
 }
 
@@ -135,6 +153,10 @@ export const MOVE_INFO: Record<EnemyMove, { icon: string; hint: string; danger?:
 
 export interface TrailData {
   id: string
+  /** tempo (ms) para tocar em DEFENDER quando a criatura ataca */
+  reactionMs: number
+  icon: string
+  scene: string
   label: string
   name: string
   hint: string
@@ -144,9 +166,12 @@ export interface TrailData {
 }
 
 export const TRAILS: TrailData[] = [
-  { id: 'luz', label: 'Fácil', name: 'Trilha da Luz', hint: 'Sombrinha, Estático e Baby', creatures: ['sombrinha', 'estatico'], bosses: ['baby'] },
-  { id: 'ritmo', label: 'Médio', name: 'Trilha do Ritmo', hint: 'Desafinado, Ecoador e um chefe da ECLIPSE', creatures: ['desafinado', 'ecoador'], bosses: ['abby', 'mystery', 'romance'] },
-  { id: 'eclipse', label: 'Difícil', name: 'Trilha do Eclipse', hint: 'Golem, Jinu e o Rei das Sombras', creatures: ['golem', 'jinu'], bosses: ['rei'] },
+  { id: 'luz', label: 'Fácil', name: 'Trilha da Luz', icon: '☀️', reactionMs: 3000, scene: 'Cristais rosa, violeta e azul',
+    hint: 'Sombrinha, Estático e Baby', creatures: ['sombrinha', 'estatico'], bosses: ['baby'] },
+  { id: 'ritmo', label: 'Médio', name: 'Trilha do Ritmo', icon: '🎵', reactionMs: 2500, scene: 'Ondas sonoras e palcos flutuantes',
+    hint: 'Desafinado, Ecoador e um chefe da ECLIPSE', creatures: ['desafinado', 'ecoador'], bosses: ['abby', 'mystery', 'romance'] },
+  { id: 'eclipse', label: 'Difícil', name: 'Trilha do Eclipse', icon: '🌑', reactionMs: 2000, scene: 'Céu escuro e o grande portal',
+    hint: 'Golem, Jinu e o Rei das Sombras', creatures: ['golem', 'jinu'], bosses: ['rei'] },
 ]
 
 export const trailById = (id: string) => TRAILS.find((t) => t.id === id) ?? TRAILS[0]

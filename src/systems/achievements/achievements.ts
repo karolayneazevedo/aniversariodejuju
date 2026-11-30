@@ -10,6 +10,8 @@ export interface AchievementDef {
 }
 
 const stars = (save: SaveData, id: keyof SaveData['games']) => save.games[id]?.bestStars ?? 0
+/** recorde da Arena Mágica (ver resultFor em games/magic-arena/engine.ts) */
+const arena = (save: SaveData, key: string) => save.games['magic-arena']?.records?.[key] ?? 0
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'primeira-missao', name: 'Primeira Missão', description: 'Complete um jogo.', icon: '🚀',
@@ -24,6 +26,16 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     check: (s) => stars(s, 'dance-challenge') >= 3 },
   { id: 'estrategista', name: 'Estrategista', description: '3 estrelas na Arena Mágica.', icon: '🛡️',
     check: (s) => stars(s, 'magic-arena') >= 3 },
+  { id: 'arena-defesa-perfeita', name: 'Defesa Perfeita', description: 'Toque em DEFENDER a tempo na Arena Mágica.', icon: '🛡️',
+    check: (s) => arena(s, 'defesas-perfeitas') >= 1 },
+  { id: 'arena-combos', name: 'Mestre dos Combos', description: 'Faça três ataques seguidos na Arena Mágica.', icon: '💥',
+    check: (s) => arena(s, 'maior-combo') >= 3 },
+  { id: 'arena-luz', name: 'Guardiã da Luz', description: 'Conclua a Trilha da Luz.', icon: '☀️',
+    check: (s) => arena(s, 'purificadas-luz') >= 3 },
+  { id: 'arena-ritmo', name: 'Estrela do Ritmo', description: 'Conclua a Trilha do Ritmo.', icon: '🎵',
+    check: (s) => arena(s, 'purificadas-ritmo') >= 3 },
+  { id: 'arena-eclipse', name: 'Heroína Suprema', description: 'Purifique o Rei das Sombras na Trilha do Eclipse.', icon: '🌑',
+    check: (s) => arena(s, 'purificadas-eclipse') >= 3 },
   { id: 'criador-estrelas', name: 'Amigo da Festa', description: 'Deixe seu primeiro recado no Mural da Festa.', icon: '💌',
     check: (s) => (s.games.mural?.completed ?? 0) >= 1 },
   { id: 'lenda-kpop', name: 'Lenda K-pop', description: '3 estrelas em todos os jogos.', icon: '👑',

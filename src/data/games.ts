@@ -17,7 +17,7 @@ export const GAMES: GameMeta[] = [
   {
     id: 'magic-arena', slug: 'arena', order: 3, name: 'Arena Mágica', subtitle: 'Batalha dos Demônios',
     description: 'Escolha um idol e purifique as criaturas.',
-    instructions: ['Escolha a trilha e sua caçadora da PRISMA.', 'Olhe a pista da criatura: defenda quando aparecer ⚠️!', 'Use o poder especial quando a energia encher!'],
+    instructions: ['Escolha a trilha e sua caçadora da PRISMA.', 'Quando a criatura atacar, toque em DEFENDER bem rápido!', 'Use o poder especial quando a energia encher!'],
     icon: '⚡', color: '#F45BB5', scene: 'Arena Mágica', note: 'coragem', medal: 'Medalha da Coragem',
   },
   {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { seeded } from '../../utils/random'
 import { CREATURES, HERO_IDS, HEROES, TRAILS } from './creatures'
 import {
-  RULES, canUse, createBattle, enemyAct, nextStage, planIntent, playerAct, resultFor, scoreFor, starsFor,
+  RULES, canUse, comboFor, createBattle, enemyAct, nextStage, planIntent, playerAct, reactionMs, reactionNeeded, resultFor, retryStage, scoreFor, starsFor,
   type Action, type Battle,
 } from './engine'
 
@@ -252,5 +252,99 @@ describe('vitória, derrota e estrelas', () => {
     expect(b.hint).toBeNull()
     b = round({ ...b, enemy: { ...b.enemy, intent: 'strong' } }, 'recover')
     expect(b.hint).toMatch(/Defender/)
+  })
+})
+
+describe('Arena 3.0: reação, combos, chefe com fases e nova chance', () => {
+  it('pede reação só quando a criatura vai bater (e não quando está tonta)', () => {
+    expect(reactionNeeded(playerAct(vs('rumi', 'abby', { intent: 'attack' }), 'defend'))).toBe(true)
+    expect(reactionNeeded(playerAct(vs('rumi', 'abby', { intent: 'guard' }), 'defend'))).toBe(false)
+    expect(reactionNeeded(playerAct(vs('rumi', 'abby', { intent: 'heal', hp: 10 }), 'defend'))).toBe(false)
+    expect(reactionNeeded({ ...playerAct(vs('rumi', 'abby', { intent: 'attack' }), 'defend'), enemy: { ...vs('rumi', 'abby').enemy, stunned: true } })).toBe(false)
+    expect(reactionMs(createBattle('rumi', 'luz'))).toBeGreaterThan(reactionMs(createBattle('rumi', 'eclipse')))
+  })
+
+  it('defesa perfeita: golpe normal não tira brilho, dá energia, pontos e prepara o contra-ataque', () => {
+    const p = playerAct(vs('zoey', 'abby', { intent: 'attack' }), 'attack')
+    const miss = enemyAct(p)
+    const ok = enemyAct(p, 'perfect')
+    expect(miss.hero.light).toBeLessThan(p.hero.light)
+    expect(ok.hero.light).toBe(p.hero.light)
+    expect(ok.hero.energy).toBe(p.hero.energy + RULES.perfectEnergy)
+    expect(ok.banner).toBe('DEFESA PERFEITA!')
+    expect(ok.stats.perfect).toBe(1)
+    expect(ok.hero.counterReady).toBe(true)
+    expect(comboFor(ok, 'attack')).toBe('counter')
+    const c = playerAct(ok, 'attack')
+    expect(c.combo).toBe('counter')
+    expect(p.enemy.hp - c.enemy.hp).toBe(Math.round(HEROES.zoey.attack * RULES.counterBonus))
+  })
+
+  it('defesa perfeita no golpe forte reduz muito e anula o silêncio', () => {
+    const p = playerAct(vs('rumi', 'abby', { intent: 'strong' }), 'attack')
+    expect(p.hero.light - enemyAct(p, 'perfect').hero.light).toBeLessThan(p.hero.light - enemyAct(p).hero.light)
+    const s = playerAct(vs('rumi', 'jinu', { intent: 'silence' }), 'attack')
+    expect(enemyAct(s).hero.silenced).toBe(1)
+    expect(enemyAct(s, 'perfect').hero.silenced).toBe(0)
+  })
+
+  it('combos: x2, x3, prisma e super combo dão pontos', () => {
+    let b = vs('zoey', 'golem', {}, { energy: 6 })
+    b = { ...b, enemy: { ...b.enemy, hp: 999, maxHp: 999 } }
+    b = round(b, 'attack')
+    expect(b.stats.combos).toBe(0)
+    b = playerAct({ ...b, enemy: { ...b.enemy, intent: 'attack' } }, 'attack')
+    expect(b.combo).toBe('x2')
+    b = enemyAct(b)
+    b = playerAct({ ...b, enemy: { ...b.enemy, intent: 'attack' } }, 'attack')
+    expect(b.combo).toBe('x3')
+    b = enemyAct(b)
+    expect(comboFor({ ...b, hero: { ...b.hero, charge: 100 } }, 'special')).toBe('super')
+    b = round(b, 'defend')
+    expect(comboFor(b, 'recover')).toBe('prisma')
+    expect(b.stats.comboPoints).toBe(30)
+    expect(b.stats.bestChain).toBe(3)
+  })
+
+  it('Rei das Sombras muda de fase e na fase 3 tem barreira que o poder especial quebra', () => {
+    let b = vs('rumi', 'rei', { intent: 'attack' })
+    const max = b.enemy.maxHp
+    b = playerAct({ ...b, enemy: { ...b.enemy, hp: Math.floor(max * 0.66) + 5 } }, 'attack')
+    expect(b.enemy.phase).toBe(2)
+    expect(b.banner).toMatch(/FASE 2/)
+    b = enemyAct(b)
+    b = playerAct({ ...b, enemy: { ...b.enemy, hp: Math.floor(max * 0.33) + 5, intent: 'attack' } }, 'attack')
+    expect(b.enemy.phase).toBe(3)
+    expect(b.enemy.barrier).toBe(true)
+    b = enemyAct(b)
+    b = playerAct({ ...b, hero: { ...b.hero, charge: 100 }, enemy: { ...b.enemy, intent: 'attack' } }, 'special')
+    expect(b.enemy.barrier).toBe(false)
+    expect(b.banner).toBe('BARREIRA QUEBRADA!')
+  })
+
+  it('nova chance depois da derrota: mesma criatura, brilho cheio, progresso mantido', () => {
+    const lost = round(vs('zoey', 'abby', { intent: 'strong' }, { light: 5 }), 'recover')
+    expect(lost.phase).toBe('defeat')
+    const again = retryStage(lost, seeded(2))
+    expect(again.phase).toBe('player')
+    expect(again.enemy.id).toBe('abby')
+    expect(again.enemy.hp).toBe(again.enemy.maxHp)
+    expect(again.hero.light).toBe(again.hero.maxLight)
+    expect(again.stats.retries).toBe(1)
+    expect(retryStage(again)).toBe(again)
+  })
+
+  it('reagindo sempre, todas vencem todas as trilhas com mais pontos', () => {
+    for (const hero of HERO_IDS) for (const t of TRAILS) {
+      const rng = seeded(7)
+      let b = createBattle(hero, t.id, rng)
+      for (let i = 0; i < 500 && b.phase !== 'victory' && b.phase !== 'defeat'; i++) {
+        if (b.phase === 'stage-clear') { b = nextStage(b, rng); continue }
+        const p = playerAct(b, smart(b))
+        b = p.phase === 'enemy' ? enemyAct(p, 'perfect') : p
+      }
+      expect(b.phase).toBe('victory')
+      expect(b.stats.perfect).toBeGreaterThan(0)
+    }
   })
 })
