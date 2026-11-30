@@ -64,7 +64,7 @@
 }
 .arena-intent--danger { border-color: var(--gold); color: var(--gold); animation: arena-pulse 1s ease-in-out infinite; }
 
-.arena-foe--purified .arena-foe__art svg { animation: arena-purify 1.4s ease-in forwards; }
+.arena-foe--purified .arena-foe__art svg, .arena-foe--purified .arena-foe__art img { animation: arena-purify 1.4s ease-in forwards; }
 .arena-notes { position: absolute; inset: 0; pointer-events: none; }
 .arena-notes i {
   position: absolute; bottom: 30%; left: 50%; font-style: normal; font-size: 1.6rem; color: var(--gold);
@@ -107,12 +107,12 @@
 /* efeitos */
 .arena-fx--hit { animation: arena-shake 0.4s ease-in-out; }
 .arena-fx--big-hit { animation: arena-shake 0.6s ease-in-out; }
-.arena-fx--hit svg, .arena-fx--big-hit svg { filter: drop-shadow(0 0 14px #fff) brightness(1.25); }
+.arena-fx--hit svg, .arena-fx--big-hit svg, .arena-fx--hit img, .arena-fx--big-hit img { filter: drop-shadow(0 0 14px #fff) brightness(1.25); }
 .arena-fx--block, .arena-fx--shield { box-shadow: 0 0 0 3px var(--cyan), 0 0 24px var(--cyan); }
 .arena-fx--heal { box-shadow: 0 0 22px #5FF5C8; }
 .arena-fx--special { animation: arena-burst 0.8s ease-out; box-shadow: 0 0 30px var(--gold); }
 .arena-fx--drain, .arena-fx--silence { filter: saturate(0.4); }
-.arena-fx--stun svg { animation: arena-wobble 0.8s ease-in-out; }
+.arena-fx--stun svg, .arena-fx--stun img { animation: arena-wobble 0.8s ease-in-out; }
 .arena-fx--guard svg { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #BDA7FF); }
 .arena-foe__art.arena-fx--block, .arena-foe__art.arena-fx--heal { box-shadow: none; }
 
@@ -320,3 +320,13 @@
 .arena-portal--on, .arena-hero-card--on { background-color: #2a1466e6; }
 .arena-turn { background: #12062ecc; }
 .arena-select .arena-title, .arena-select .arena-muted { text-shadow: 0 2px 6px #000; }
+
+/* criaturas com arte final (src/assets/creatures): quadro recortado, bordas em degradê para fundir com o cenário */
+img.arena-creature-art { border-radius: 50%; object-fit: cover !important;
+  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 70%); mask-image: radial-gradient(circle, #000 50%, transparent 70%); }
+.arena-foe__art:has(img.arena-creature-art) { height: 170px; }
+.arena-foe__art img.arena-creature-art { width: 170px; height: 170px; }
+.arena-card__art:has(img.arena-creature-art) { height: 150px; }
+.arena-card__art img.arena-creature-art { width: 150px; height: 150px; }
+.arena-card--boss .arena-card__art img.arena-creature-art { width: 170px; height: 170px; }
+.arena-card--boss .arena-card__art:has(img.arena-creature-art) { height: 170px; }
